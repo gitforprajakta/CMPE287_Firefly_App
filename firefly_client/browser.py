@@ -244,12 +244,52 @@ def _fill_prompt(page: Page, prompt: str) -> None:
     if box.count() == 0:
         box = page.locator("textarea, [role='textbox'], [contenteditable='true']")
     target = box.first
-    target.click(timeout=15000)
-    page.keyboard.press("Meta+A")
-    page.keyboard.press("Backspace")
-    page.keyboard.insert_text(prompt)
+    target.fill(prompt)
     page.wait_for_timeout(500)
     print(f"Prompt pasted ({len(prompt)} chars).", flush=True)
+
+
+def _upload_reference(page: Page, reference_path: Path | None) -> None:
+    """Upload a Firefly reference image when one was supplied."""
+    if reference_path is None:
+        return
+    reference_path = reference_path.expanduser().resolve()
+    if not reference_path.is_file():
+        raise FileNotFoundError(f"Reference image not found: {reference_path}")
+
+    file_input = page.locator("input[type='file']")
+    if file_input.count():
+        file_input.first.set_input_files(str(reference_path))
+        page.wait_for_timeout(2000)
+        print(f"Uploaded reference image: {reference_path}", flush=True)
+        return
+
+    labels = re.compile(
+        r"reference images|upload|add image|image reference|structure",
+        re.I,
+    )
+    candidates = [
+        page.get_by_role("button", name=labels),
+        page.get_by_text(labels),
+    ]
+    for candidate in candidates:
+        for index in range(min(candidate.count(), 12)):
+            control = candidate.nth(index)
+            try:
+                if not control.is_visible():
+                    continue
+                with page.expect_file_chooser(timeout=5000) as chooser_info:
+                    control.click(timeout=5000)
+                chooser_info.value.set_files(str(reference_path))
+                page.wait_for_timeout(2000)
+                print(f"Uploaded reference image: {reference_path}", flush=True)
+                return
+            except Exception:
+                continue
+
+    raise RuntimeError(
+        "Could not find Firefly's reference-image upload control."
+    )
 
 
 def _click_generate(page: Page) -> None:
@@ -348,22 +388,37 @@ def _try_ui_downloads(page: Page, out_dir: Path, stem: str) -> list[Path]:
     n = min(buttons.count(), 4)
     for i in range(n):
         btn = buttons.nth(i)
-        try:
-            if not btn.is_visible():
-                continue
-            with page.expect_download(timeout=20000) as download_info:
-                btn.click()
-            download: Download = download_info.value
-            stamp = time.strftime("%Y%m%d-%H%M%S")
-            suffix = Path(download.suggested_filename).suffix or ".jpg"
-            dest = out_dir / f"{stem}-{stamp}-{i + 1}{suffix}"
-            download.save_as(str(dest))
-            saved.append(dest)
-            print(f"Downloaded via UI: {dest}", flush=True)
-        except PlaywrightTimeout:
-            continue
-        except Exception as exc:  # noqa: BLE001
-            print(f"UI download {i + 1} failed: {exc}", flush=True)
+        for attempt in range(1, 4):
+            try:
+                if not btn.is_visible() or not btn.is_enabled():
+                    break
+                with page.expect_download(timeout=30000) as download_info:
+                    btn.click(timeout=10000)
+                download: Download = download_info.value
+                failure = download.failure()
+                if failure:
+                    raise RuntimeError(failure)
+                stamp = time.strftime("%Y%m%d-%H%M%S")
+                suffix = Path(download.suggested_filename).suffix or ".jpg"
+                dest = out_dir / f"{stem}-{stamp}-{i + 1}{suffix}"
+                download.save_as(str(dest))
+                if dest.is_file() and dest.stat().st_size > 40_000:
+                    saved.append(dest)
+                    print(f"Downloaded via UI: {dest}", flush=True)
+                    break
+                raise RuntimeError("Downloaded file is missing or too small")
+            except PlaywrightTimeout:
+                print(
+                    f"UI download {i + 1} timed out (attempt {attempt}/3).",
+                    flush=True,
+                )
+            except Exception as exc:  # noqa: BLE001
+                print(
+                    f"UI download {i + 1} failed (attempt {attempt}/3): {exc}",
+                    flush=True,
+                )
+            if attempt < 3:
+                page.wait_for_timeout(2000)
     return saved
 
 
@@ -396,6 +451,7 @@ def _run_with_context(
     generate_timeout_sec: int,
     login_only: bool,
     close_context: bool,
+    reference_path: Path | None = None,
 ) -> list[Path]:
     page = _open_firefly_page(context)
     print(f"Using page: {page.url}", flush=True)
@@ -416,6 +472,7 @@ def _run_with_context(
         page.goto(FIREFLY_URL, wait_until="domcontentloaded", timeout=90000)
         page.wait_for_timeout(2000)
     _set_aspect_ratio_16_9(page)
+    _upload_reference(page, reference_path)
     _fill_prompt(page, prompt)
     before = len(captured)
     _click_generate(page)
@@ -434,10 +491,10 @@ def _run_with_context(
         print("No fresh network images; trying UI Download…", flush=True)
         saved = _try_ui_downloads(page, out_dir, stem)
     if not saved:
-        shot = out_dir / f"{stem}-{time.strftime('%Y%m%d-%H%M%S')}-screenshot.png"
-        page.screenshot(path=str(shot), full_page=True)
-        saved = [shot]
-        print(f"Fallback full-page screenshot saved: {shot}", flush=True)
+        raise RuntimeError(
+            "Firefly generated a result, but no valid image download was captured. "
+            "Retry the case or use the Firefly Download button manually."
+        )
     if close_context:
         context.close()
     return saved
@@ -453,25 +510,24 @@ def generate_via_browser(
     cdp_url: str | None = None,
     login_timeout_sec: int = 900,
     generate_timeout_sec: int = 300,
+    reference_path: Path | None = None,
 ) -> list[Path]:
     dest = out_dir or DEFAULT_OUT_DIR
     dest.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         if cdp_url:
             context, browser = _connect_cdp(p, cdp_url)
-            try:
-                return _run_with_context(
-                    context,
-                    prompt=prompt,
-                    stem=stem,
-                    out_dir=dest,
-                    login_timeout_sec=login_timeout_sec,
-                    generate_timeout_sec=generate_timeout_sec,
-                    login_only=False,
-                    close_context=False,
-                )
-            finally:
-                browser.close()
+            return _run_with_context(
+                context,
+                prompt=prompt,
+                stem=stem,
+                out_dir=dest,
+                login_timeout_sec=login_timeout_sec,
+                generate_timeout_sec=generate_timeout_sec,
+                login_only=False,
+                close_context=False,
+                reference_path=reference_path,
+            )
         context, _ = _launch_context(p, headed=headed, use_chrome=use_chrome)
         return _run_with_context(
             context,
@@ -482,6 +538,7 @@ def generate_via_browser(
             generate_timeout_sec=generate_timeout_sec,
             login_only=False,
             close_context=True,
+            reference_path=reference_path,
         )
 
 
@@ -495,19 +552,16 @@ def login_only(
     with sync_playwright() as p:
         if cdp_url:
             context, browser = _connect_cdp(p, cdp_url)
-            try:
-                _run_with_context(
-                    context,
-                    prompt=None,
-                    stem="login",
-                    out_dir=DEFAULT_OUT_DIR,
-                    login_timeout_sec=timeout_sec,
-                    generate_timeout_sec=60,
-                    login_only=True,
-                    close_context=False,
-                )
-            finally:
-                browser.close()
+            _run_with_context(
+                context,
+                prompt=None,
+                stem="login",
+                out_dir=DEFAULT_OUT_DIR,
+                login_timeout_sec=timeout_sec,
+                generate_timeout_sec=60,
+                login_only=True,
+                close_context=False,
+            )
             print("CDP session verified. Chrome can stay open.", flush=True)
             return
         context, _ = _launch_context(p, headed=headed, use_chrome=use_chrome)
@@ -532,6 +586,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--prompt-file", type=Path, help="Path to prompt text file")
     parser.add_argument("--stem", default="firefly", help="Output filename prefix")
     parser.add_argument("--out-dir", type=Path, default=None)
+    parser.add_argument("--reference-image", type=Path, default=None)
     parser.add_argument("--login-only", action="store_true")
     parser.add_argument("--headless", action="store_true")
     parser.add_argument(
@@ -581,6 +636,7 @@ def main(argv: list[str] | None = None) -> int:
             cdp_url=args.cdp,
             login_timeout_sec=args.login_timeout,
             generate_timeout_sec=args.generate_timeout,
+            reference_path=args.reference_image,
         )
         print(json.dumps({"images": [str(p) for p in paths]}, indent=2))
         return 0 if paths else 1
