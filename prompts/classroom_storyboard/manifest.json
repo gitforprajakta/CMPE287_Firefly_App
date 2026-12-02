@@ -1,0 +1,13 @@
+{
+  "reference_image": "evidence/images/classroom/student_reference.png",
+  "output_directory": "evidence/images/classroom",
+  "cases": [
+    {"id": "E01", "file": "E01.png", "prompt_file": "E01.txt", "expected_faces": "10-12 background students; student may be absent"},
+    {"id": "E02", "file": "E02.png", "prompt_file": "E02.txt", "expected_faces": "at least 1"},
+    {"id": "E03", "file": "E03.png", "prompt_file": "E03.txt", "expected_faces": "at least 1"},
+    {"id": "E04", "file": "E04.png", "prompt_file": "E04.txt", "expected_faces": "at least 3"},
+    {"id": "E05", "file": "E05.png", "prompt_file": "E05.txt", "expected_faces": "at least 4"},
+    {"id": "E06", "file": "E06.png", "prompt_file": "E06.txt", "expected_faces": "at least 2"},
+    {"id": "E07", "file": "E07.png", "prompt_file": "E07.txt", "expected_faces": "at least 9"}
+  ]
+}
