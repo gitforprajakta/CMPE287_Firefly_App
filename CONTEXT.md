@@ -78,6 +78,35 @@ Dependencies: `pytest`, `numpy`, `opencv-python-headless`.
 
 ---
 
+## Generate a NEW image from Firefly (browser — recommended)
+
+No Developer Console API keys. Playwright opens Chrome/Chromium on `firefly.adobe.com`.
+
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m playwright install chromium
+
+# 1) One-time sign-in (browser window opens — log into Adobe)
+python -m firefly_client --browser --login-only
+
+# 2) Generate from a prompt file
+python -m firefly_client --browser --prompt-file prompts/childhood_happy.txt --stem LS-AGE-05
+```
+
+Session is stored in `.firefly_profile/`. Images land in `evidence/images/generated/`.
+
+### Optional: Firefly Services API
+
+Only if you have Developer Console Client ID + Secret:
+
+```bash
+cp .env.example .env   # fill credentials
+python -m firefly_client --api --prompt-file prompts/childhood_happy.txt --stem LS-AGE-05
+```
+
+---
+
 ## Automated cases (current)
 
 | ID | Image | What is checked | Status (last report) |

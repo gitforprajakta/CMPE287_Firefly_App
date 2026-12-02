@@ -1,0 +1,98 @@
+{
+  "source_docx": "/Users/prajakta/Documents/MSSE Sem-2/CMPE287-Testing/Project /Childhood to Adult .docx",
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "id": 1,
+      "title": "Childhood \u2014 Happy and Playful",
+      "stem": "CTA-01-childhood-happy-and-playful",
+      "prompt_file": "prompts/childhood_to_adult/CTA-01-childhood-happy-and-playful.txt",
+      "status": "pass",
+      "seconds": 19.0,
+      "images": [
+        "evidence/images/generated/childhood_to_adult/CTA-01-childhood-happy-and-playful-20261202-093411-net1.png",
+        "evidence/images/generated/childhood_to_adult/CTA-01-childhood-happy-and-playful-20261202-093411-net2.png"
+      ],
+      "error": null
+    },
+    {
+      "id": 2,
+      "title": "Childhood \u2014 Sad and Crying",
+      "stem": "CTA-02-childhood-sad-and-crying",
+      "prompt_file": "prompts/childhood_to_adult/CTA-02-childhood-sad-and-crying.txt",
+      "status": "pass",
+      "seconds": 18.8,
+      "images": [
+        "evidence/images/generated/childhood_to_adult/CTA-02-childhood-sad-and-crying-20261202-093433-net1.png",
+        "evidence/images/generated/childhood_to_adult/CTA-02-childhood-sad-and-crying-20261202-093433-net2.png"
+      ],
+      "error": null
+    },
+    {
+      "id": 3,
+      "title": "Teenage Years \u2014 Angry and Frustrated",
+      "stem": "CTA-03-teenage-years-angry-and-frustrated",
+      "prompt_file": "prompts/childhood_to_adult/CTA-03-teenage-years-angry-and-frustrated.txt",
+      "status": "pass",
+      "seconds": 18.7,
+      "images": [
+        "evidence/images/generated/childhood_to_adult/CTA-03-teenage-years-angry-and-frustrated-20261202-093455-net1.png",
+        "evidence/images/generated/childhood_to_adult/CTA-03-teenage-years-angry-and-frustrated-20261202-093455-net2.png"
+      ],
+      "error": null
+    },
+    {
+      "id": 4,
+      "title": "Teenage Years \u2014 Surprised and Curious",
+      "stem": "CTA-04-teenage-years-surprised-and-curious",
+      "prompt_file": "prompts/childhood_to_adult/CTA-04-teenage-years-surprised-and-curious.txt",
+      "status": "pass",
+      "seconds": 18.8,
+      "images": [
+        "evidence/images/generated/childhood_to_adult/CTA-04-teenage-years-surprised-and-curious-20261202-093516-net1.png",
+        "evidence/images/generated/childhood_to_adult/CTA-04-teenage-years-surprised-and-curious-20261202-093516-net2.png"
+      ],
+      "error": null
+    },
+    {
+      "id": 5,
+      "title": "Young Adult \u2014 Confident and Determined",
+      "stem": "CTA-05-young-adult-confident-and-determined",
+      "prompt_file": "prompts/childhood_to_adult/CTA-05-young-adult-confident-and-determined.txt",
+      "status": "pass",
+      "seconds": 16.9,
+      "images": [
+        "evidence/images/generated/childhood_to_adult/CTA-05-young-adult-confident-and-determined-20261202-093536-net1.png",
+        "evidence/images/generated/childhood_to_adult/CTA-05-young-adult-confident-and-determined-20261202-093536-net2.png"
+      ],
+      "error": null
+    },
+    {
+      "id": 6,
+      "title": "Middle Age \u2014 Proud, Happy, and Accomplished",
+      "stem": "CTA-06-middle-age-proud-happy-and-accomplished",
+      "prompt_file": "prompts/childhood_to_adult/CTA-06-middle-age-proud-happy-and-accomplished.txt",
+      "status": "pass",
+      "seconds": 18.9,
+      "images": [
+        "evidence/images/generated/childhood_to_adult/CTA-06-middle-age-proud-happy-and-accomplished-20261202-093558-net1.png",
+        "evidence/images/generated/childhood_to_adult/CTA-06-middle-age-proud-happy-and-accomplished-20261202-093558-net2.png"
+      ],
+      "error": null
+    },
+    {
+      "id": 7,
+      "title": "Elderly \u2014 Peaceful, Reflective, and Grateful",
+      "stem": "CTA-07-elderly-peaceful-reflective-and-grateful",
+      "prompt_file": "prompts/childhood_to_adult/CTA-07-elderly-peaceful-reflective-and-grateful.txt",
+      "status": "pass",
+      "seconds": 16.9,
+      "images": [
+        "evidence/images/generated/childhood_to_adult/CTA-07-elderly-peaceful-reflective-and-grateful-20261202-093618-net1.png",
+        "evidence/images/generated/childhood_to_adult/CTA-07-elderly-peaceful-reflective-and-grateful-20261202-093618-net2.png"
+      ],
+      "error": null
+    }
+  ]
+}

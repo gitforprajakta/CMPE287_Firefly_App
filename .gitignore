@@ -2,3 +2,8 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+.env
+.firefly_profile/
+.firefly_chrome_debug/
+evidence/images/generated/
+evidence/images/_extracted_tc/

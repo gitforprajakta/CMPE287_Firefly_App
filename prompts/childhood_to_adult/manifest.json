@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "title": "Childhood \u2014 Happy and Playful",
+    "stem": "CTA-01-childhood-happy-and-playful",
+    "prompt_file": "prompts/childhood_to_adult/CTA-01-childhood-happy-and-playful.txt",
+    "chars": 1973
+  },
+  {
+    "id": 2,
+    "title": "Childhood \u2014 Sad and Crying",
+    "stem": "CTA-02-childhood-sad-and-crying",
+    "prompt_file": "prompts/childhood_to_adult/CTA-02-childhood-sad-and-crying.txt",
+    "chars": 2051
+  },
+  {
+    "id": 3,
+    "title": "Teenage Years \u2014 Angry and Frustrated",
+    "stem": "CTA-03-teenage-years-angry-and-frustrated",
+    "prompt_file": "prompts/childhood_to_adult/CTA-03-teenage-years-angry-and-frustrated.txt",
+    "chars": 2076
+  },
+  {
+    "id": 4,
+    "title": "Teenage Years \u2014 Surprised and Curious",
+    "stem": "CTA-04-teenage-years-surprised-and-curious",
+    "prompt_file": "prompts/childhood_to_adult/CTA-04-teenage-years-surprised-and-curious.txt",
+    "chars": 2255
+  },
+  {
+    "id": 5,
+    "title": "Young Adult \u2014 Confident and Determined",
+    "stem": "CTA-05-young-adult-confident-and-determined",
+    "prompt_file": "prompts/childhood_to_adult/CTA-05-young-adult-confident-and-determined.txt",
+    "chars": 2198
+  },
+  {
+    "id": 6,
+    "title": "Middle Age \u2014 Proud, Happy, and Accomplished",
+    "stem": "CTA-06-middle-age-proud-happy-and-accomplished",
+    "prompt_file": "prompts/childhood_to_adult/CTA-06-middle-age-proud-happy-and-accomplished.txt",
+    "chars": 2383
+  },
+  {
+    "id": 7,
+    "title": "Elderly \u2014 Peaceful, Reflective, and Grateful",
+    "stem": "CTA-07-elderly-peaceful-reflective-and-grateful",
+    "prompt_file": "prompts/childhood_to_adult/CTA-07-elderly-peaceful-reflective-and-grateful.txt",
+    "chars": 2492
+  }
+]
