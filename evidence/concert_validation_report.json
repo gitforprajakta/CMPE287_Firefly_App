@@ -1,0 +1,65 @@
+{
+  "id": "TC-SU-01",
+  "scenario": "Taylor Swift outdoor concert at Stanford University",
+  "image": "evidence/images/concert/TC-SU-01.jpg",
+  "automated_status": "pass",
+  "automated_reasons": [],
+  "measurements": {
+    "width": 1280,
+    "height": 720,
+    "aspect": 1.778,
+    "face_count": 7,
+    "main_face_score": 0.931,
+    "main_face_center_x": 0.49,
+    "main_face_top_y": 0.132,
+    "main_face_area": 3216,
+    "second_face_area": 1023,
+    "lower_crowd_faces": 6,
+    "light_hair": 0.179,
+    "stage_blue": 0.704,
+    "crowd_lights": 2971,
+    "building_red_lead": 53.7
+  },
+  "visual_review": [
+    {
+      "item": "Performer center stage, singing into a handheld microphone",
+      "result": "pass"
+    },
+    {
+      "item": "Other hand raised toward the crowd",
+      "result": "pass"
+    },
+    {
+      "item": "Long blonde wavy hair, open mouth, red lipstick",
+      "result": "pass"
+    },
+    {
+      "item": "Midnight-blue sequin outfit and glitter knee-high boots",
+      "result": "pass"
+    },
+    {
+      "item": "LED wall of blue, silver, and purple waves, with speakers and trusses",
+      "result": "pass"
+    },
+    {
+      "item": "Sandstone arches, red-tile roofs, and a palm tree around the stage",
+      "result": "pass"
+    },
+    {
+      "item": "Sunset on the left and deep blue sky on the right",
+      "result": "pass"
+    },
+    {
+      "item": "Dense crowd with phones and glowing wristbands",
+      "result": "pass"
+    },
+    {
+      "item": "No caption, logo, or watermark",
+      "result": "pass"
+    },
+    {
+      "item": "Friendship bracelets and readable crowd signs are not distinguishable",
+      "result": "minor"
+    }
+  ]
+}

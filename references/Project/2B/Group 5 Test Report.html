@@ -1,0 +1,396 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Group 5 Test Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky section nav over one long scroll; each section is a tight "slide" of tables and bars */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#14213d; --muted:#5b6478; --line:#d9dde6;
+  --head:#1f3a5f; --headfg:#ffffff; --accent:#1f6f8b;
+  --pass:#1b7a4b; --passbg:#dff3e7; --minor:#8a5a00; --minorbg:#fbefcf; --fail:#b3261e; --failbg:#fbe0dd;
+  --m1:#1f6f8b; --m2:#7a5c99; --m3:#b3541e;
+  --f-head:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1624; --surface:#172033; --fg:#e8ecf4; --muted:#9aa5bb; --line:#2b3650;
+  --head:#2a4a75; --accent:#5ec0dd;
+  --pass:#6fd4a0; --passbg:#143826; --minor:#f0c25a; --minorbg:#3b2f10; --fail:#ff9a92; --failbg:#40191a;
+  --m1:#5ec0dd; --m2:#b79be0; --m3:#f09a62; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1624; --surface:#172033; --fg:#e8ecf4; --muted:#9aa5bb; --line:#2b3650;
+  --head:#2a4a75; --accent:#5ec0dd;
+  --pass:#6fd4a0; --passbg:#143826; --minor:#f0c25a; --minorbg:#3b2f10; --fail:#ff9a92; --failbg:#40191a;
+  --m1:#5ec0dd; --m2:#b79be0; --m3:#f09a62; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.15;text-wrap:balance;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+nav .row{max-width:1080px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;padding:6px 10px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--surface);color:var(--fg);outline:2px solid var(--accent)}
+header{padding-block:36px 20px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+header h1{font-size:clamp(28px,5vw,44px);margin-top:8px}
+header p{color:var(--muted);max-width:68ch;margin:10px 0 0}
+.members{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat b{font-family:var(--f-head);font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+section{padding-block:30px;border-top:1px solid var(--line);scroll-margin-top:56px}
+section h2{font-size:24px;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 16px;max-width:75ch}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.card h3{font-size:16px;margin-bottom:6px}
+.card ul{margin:6px 0 0;padding-left:18px}
+.card li{margin:3px 0}
+.tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:10px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th{background:var(--head);color:var(--headfg);text-align:left;font-weight:600;padding:7px 10px;white-space:nowrap}
+td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap}
+.pill.pass{background:var(--passbg);color:var(--pass)}
+.pill.minor{background:var(--minorbg);color:var(--minor)}
+.pill.fail{background:var(--failbg);color:var(--fail)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 14px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--head);color:var(--headfg);border-color:var(--head)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel[hidden]{display:none}
+.bars{display:grid;gap:10px;margin:8px 0 14px}
+.bar{display:grid;grid-template-columns:150px 1fr 72px;gap:10px;align-items:center;font-size:13px}
+.bar .track{display:flex;height:20px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar .seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600}
+.seg.pass{background:#1b7a4b}.seg.minor{background:#b8860b}.seg.fail{background:#b3261e}
+.single .track{background:var(--line)} .single .seg{background:var(--accent)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin-bottom:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.note{font-size:13px;color:var(--muted);max-width:80ch;margin:6px 0}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.timeline div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px}
+.timeline b{display:block;font-family:var(--f-head);color:var(--accent);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.figs figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+.figs img{width:100%;height:auto;display:block;border-radius:4px}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:560px){.bar{grid-template-columns:100px 1fr 60px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<nav><div class="row">
+  <a href="#overview">Overview</a><a href="#model">3D model</a><a href="#decision">Decision tables</a>
+  <a href="#cases">Test cases</a><a href="#results">Results</a><a href="#coverage">Adequacy</a>
+  <a href="#bugs">Bugs</a><a href="#tool">Tool &amp; limits</a><a href="#conclusion">Conclusion</a>
+</div></nav>
+
+<div class="wrap">
+<header id="overview">
+  <div class="kicker">CMPE 287 · Deliverable 2B · Group 5</div>
+  <h1>Testing three AI generators: life-stage images, storyboard images, video continuity</h1>
+  <p>One shared method: requirements, a Context × Input → Output model, decision tables, executed test cases, and coverage and bug analysis. Verdicts come from Adobe Firefly outputs judged by hand; AiTestAgent was used for modeling and tool runs.</p>
+  <div class="members">
+    <span class="chip"><i class="dot" style="background:var(--m1)"></i>Member 1 · Prajakta Ketkar · life-stage identity &amp; expression</span>
+    <span class="chip"><i class="dot" style="background:var(--m2)"></i>Member 2 · Shruthi Katta · storyboard images</span>
+    <span class="chip"><i class="dot" style="background:var(--m3)"></i>Member 3 · Shirisha · video temporal continuity</span>
+  </div>
+  <div class="strip">
+    <div class="stat"><b>22</b><span>unique outputs (7 + 7 + 8 videos)</span></div>
+    <div class="stat"><b>63.6%</b><span>acceptable (14 of 22)</span></div>
+    <div class="stat"><b>23 / 23</b><span>requirements mapped to a test</span></div>
+    <div class="stat"><b>15</b><span>feature defects, 9 Major</span></div>
+  </div>
+  <h3 style="margin:26px 0 10px;font-size:15px">5-minute talking guide</h3>
+  <div class="timeline">
+    <div><b>0:00 · Goal</b>Three AI features, one test method. 22 outputs judged.</div>
+    <div><b>0:45 · Model</b>Context × Input → Output; 12 rules for Member 1.</div>
+    <div><b>1:45 · Decision tables</b>Show CR1–CR6, R05 fail rule, video V1–V7.</div>
+    <div><b>2:45 · Results</b>Images 85.7% acceptable; video 25%.</div>
+    <div><b>3:45 · Adequacy</b>9/12 rules executed; grid is representative only.</div>
+    <div><b>4:30 · Takeaway</b>Text in images, ghosting in video; tool limits.</div>
+  </div>
+</header>
+
+<section id="model">
+  <h2>Requirements and the 3D model</h2>
+  <p class="sub">One test case is one point: a context, an input vector, and the output classes the artifact must satisfy. Every requirement maps to at least one context, input, output, rule and test.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag" style="color:var(--m1)">Member 1 · R1–R8 (8)</span><h3>Life-stage identity</h3>
+      <ul><li><b>Context</b> C1 scene (7 places) · C2 generator state · C3 constraints · C4 inspection</li>
+      <li><b>Input</b> I1 age band · I2 emotion · I3 identity cues · I4 scene</li>
+      <li><b>Output</b> O1 identity · O2 aging · O3 emotion · O4 scene &amp; constraints · O5 tool event</li></ul></div>
+    <div class="card"><span class="tag" style="color:var(--m2)">Member 2 · M2-R1–R6 (6)</span><h3>Storyboard images</h3>
+      <ul><li><b>Context</b> C1 classroom · C2 gate · C3 entry · C4 interactions</li>
+      <li><b>Input</b> I1 identity ref · I2 appearance · I3 scene/action · I4 composition</li>
+      <li><b>Output</b> O1 identity · O2 continuity · O3 action · O4 realism · O5 constraints</li></ul></div>
+    <div class="card"><span class="tag" style="color:var(--m3)">Member 3 · M3-R1–R9 (9)</span><h3>Video continuity</h3>
+      <ul><li><b>Context</b> C8 outdoor→indoor · C9 peers · C10 academic · C11 duration</li>
+      <li><b>Input</b> I1 frames · I2 identity/objects · I3 action · I4 scene · I5 duration · I6 prompt</li>
+      <li><b>Output</b> O1 identity · O2 direction · O3 continuity · O4 interaction · O5 objects · O6 quality</li></ul></div>
+  </div>
+  <h3 style="margin:20px 0 4px;font-size:16px">Member 1 requirements</h3>
+  <div class="tablewrap"><table id="t-req"></table></div>
+</section>
+
+<section id="decision">
+  <h2>Classification decision tables</h2>
+  <p class="sub">Y = criterion met, N = not met, “-” = not evaluated once an earlier check failed. First failed condition decides the verdict.</p>
+  <div class="tabs" role="tablist" id="dtabs">
+    <button role="tab" aria-selected="true" data-p="p1">Member 1 · life-stage</button>
+    <button role="tab" aria-selected="false" data-p="p2">Member 2 · storyboard</button>
+    <button role="tab" aria-selected="false" data-p="p3">Member 3 · video</button>
+  </div>
+  <div class="panel" id="p1">
+    <h3 style="font-size:16px;margin:8px 0 0">Combined verdict (CR1–CR6)</h3>
+    <div class="tablewrap"><table id="t-cr"></table></div>
+    <h3 style="font-size:16px;margin:8px 0 0">AiTestAgent decision table, goal G#2 (12 rules)</h3>
+    <div class="tablewrap"><table id="t-g2"></table></div>
+    <div class="cols2"><div>
+      <h3 style="font-size:16px;margin:0">Severity rules</h3>
+      <div class="tablewrap"><table id="t-sv"></table></div></div>
+      <p class="note">A case passes only when its scenario rule holds and the combined rule is CR1 with severity SV2 or SV3. R10–R12 are designed (boundary age, missing cues, empty result) and were not executed.</p></div>
+  </div>
+  <div class="panel" id="p2" hidden>
+    <div class="cols2"><div>
+      <h3 style="font-size:16px;margin:8px 0 0">Table 1 · Scene × Action × Continuity</h3>
+      <div class="tablewrap"><table id="t-m2s"></table></div></div><div>
+      <h3 style="font-size:16px;margin:8px 0 0">Table 2 · Identity × Image quality</h3>
+      <div class="tablewrap"><table id="t-m2q"></table></div></div></div>
+    <p class="note">These ten rows are model rules, not ten executed outcomes. Prohibited readable-looking text is a hard FAIL.</p>
+  </div>
+  <div class="panel" id="p3" hidden>
+    <h3 style="font-size:16px;margin:8px 0 0">Table 1 · Scenario results</h3>
+    <div class="tablewrap"><table id="t-m3a"></table></div>
+    <h3 style="font-size:16px;margin:8px 0 0">Table 2 · Duration stress (same frames and prompt)</h3>
+    <div class="tablewrap"><table id="t-m3b"></table></div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2>Test cases and test data</h2>
+  <p class="sub">Member 1: 9 cases (7 images plus 2 set-level checks), tied to G#2 rules. Complexity score = four factors, each 1–3: age distance, emotion subtlety, scene density, dependence on other images (low 4–6, medium 7–9, high 10–12).</p>
+  <div class="tablewrap"><table id="t-tc"></table></div>
+  <div class="grid3">
+    <div class="card"><h3>Data collection (M1)</h3><p class="note" style="margin:0">Web collector scored 6 candidates; 0 accepted, 5 rejected, 1 HTTP 403. SigLIP portrait scores stayed under 0.001, because the catalog reached was a museum collection. Baselines stay the 7 Firefly images (1376 × 768).</p></div>
+    <div class="card"><h3>Augmentation (M1, AiTestAgent)</h3><ul>
+      <li><b>Text</b> 7 sentences → 14 variants; 9 swaps, 5 synonyms; some unusable (“silver hair” → “Ag hairsbreadth”)</li>
+      <li><b>Audio</b> 3 of 3 runs returned files</li>
+      <li><b>Image</b> 8 of 8 operations succeeded on a synthetic frame</li></ul></div>
+    <div class="card"><h3>Distribution (team)</h3><ul>
+      <li>Designed augmentation groups: 32 (16 + 9 + 7)</li>
+      <li>Executed as Firefly prompts: 1 of 32 (3.1%)</li>
+      <li>Complexity M1: 2 low, 5 medium, 2 high</li></ul></div>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <p class="sub">Each prompt was run once, so a regeneration could change a verdict. Acceptable = PASS or PASS (minor).</p>
+  <div class="legend"><span><i style="background:#1b7a4b"></i>PASS</span><span><i style="background:#b8860b"></i>PASS (minor)</span><span><i style="background:#b3261e"></i>FAIL</span></div>
+  <div class="bars" id="verdictbars"></div>
+  <h3 style="font-size:16px;margin:18px 0 0">Member 1 per-test verdicts</h3>
+  <div class="tablewrap"><table id="t-res"></table></div>
+  <div class="cols2">
+    <div class="card"><h3>What worked, what failed</h3><ul>
+      <li>M1: age and emotion matched in all 7 images; only major failure is the readable “STUDENT CENTER” sign (TC05). TC09 fails only because of TC05.</li>
+      <li>M2: one FAIL, readable-looking whiteboard writing (E05).</li>
+      <li>M3: ghost or crossfade transitions dominate; V3 and V6 passed.</li></ul></div>
+    <div class="card"><h3>Duration experiment (M3)</h3>
+      <p class="note" style="margin:0 0 8px">Same V6 frames and prompt. Longer clips gave smoother motion for this transition (one sample each).</p>
+      <div class="bars" style="margin:0">
+        <div class="bar"><span>4 s</span><div class="track"><div class="seg fail" style="width:100%">FAIL</div></div><span></span></div>
+        <div class="bar"><span>6 s</span><div class="track"><div class="seg fail" style="width:100%">FAIL</div></div><span></span></div>
+        <div class="bar"><span>8 s</span><div class="track"><div class="seg pass" style="width:100%">PASS</div></div><span></span></div>
+      </div></div>
+  </div>
+</section>
+
+<section id="coverage">
+  <h2>Adequacy and coverage</h2>
+  <p class="sub">Coverage uses stated denominators and three levels: designed in the model, executed by hand in Firefly, executed in AiTestAgent. A percentage measures what was exercised, not how good the generator is.</p>
+  <h3 style="font-size:16px;margin:0 0 4px">Member 1 · model-based coverage (G#2)</h3>
+  <div class="bars" id="covbars"></div>
+  <div class="tablewrap"><table id="t-cov"></table></div>
+  <div class="cols2">
+    <div class="card"><h3>Member 2</h3><ul>
+      <li>Requirements 6/6 · scenes 7/7 · contexts 4/4</li>
+      <li>Input criteria 12/16 (75%) · output classes 5/5</li>
+      <li>Decision rules exercised 3/10 (30%) · planned variants 0/9</li></ul></div>
+    <div class="card"><h3>Member 3</h3><ul>
+      <li>Requirements 9/9 · contexts 4/4 · inputs 6/6 · outputs 6/6</li>
+      <li>Context × output cells 24/24 at test level</li>
+      <li>Local validator: objective for 1 of 9 requirements, partial for 3, human review only for 5</li></ul></div>
+  </div>
+</section>
+
+<section id="bugs">
+  <h2>Bugs and severity</h2>
+  <p class="sub">15 feature defects. Every Major defect maps to a FAIL verdict. Tool defects are listed apart.</p>
+  <div class="bars" id="bugbars"></div>
+  <div class="legend"><span><i style="background:#b3261e"></i>Major</span><span><i style="background:#b8860b"></i>Minor</span></div>
+  <div class="tablewrap"><table id="t-bug"></table></div>
+  <h3 style="font-size:16px;margin:8px 0 0">Member 1 follow-ups</h3>
+  <p class="note">D-01: rerun with “every sign is blank”. D-02 and D-03: name “exactly one beauty mark on the left cheek”. D-04: add “no bindi” and visible gray at the temples.</p>
+</section>
+
+<section id="tool">
+  <h2>AiTestAgent evidence and limits</h2>
+  <div class="cols2">
+    <div class="card"><h3>What the tool did (Member 1)</h3><ul>
+      <li>Saved the life-stage model as <b>G#2</b>, 12 rules, after the generator wrongly labeled the feature “cart”.</li>
+      <li>Collection, text, audio and image augmentation all ran (see Test cases).</li>
+      <li><b>Run 13</b>: 2 of 2 example.com checks passed (886 ms and 831 ms). This is not a portrait result.</li>
+      <li>Repository case <b>LS-AGE-75</b> (elderly portrait) marked Passed.</li></ul></div>
+    <div class="card"><h3>What did not work</h3><ul>
+      <li>G#1 runner built a shopping-cart flow: 0 of 2.</li>
+      <li>OpenAI quota exhausted (HTTP 429); other models fail because litellm is not installed.</li>
+      <li>Self-heal rewrites a heading check to the “Learn more” link, so the check fails.</li>
+      <li>Video has 0 tests in the runner, and a repository “Passed” in 55 ms ran no model.</li></ul></div>
+  </div>
+  <h3 style="font-size:16px;margin:18px 0 8px">Limits</h3>
+  <p class="note">Each output is a single sample. Identity, age, emotion and ghosting were judged by eye, not by a face-embedding score. A histogram or frame-difference score does not prove identity. Image augmentation used a small synthetic frame, and audio augmentation used a tone clip.</p>
+</section>
+
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <div class="grid3">
+    <div class="card"><h3>Images are mostly sound</h3><p class="note" style="margin:0">Life-stage and storyboard images were acceptable in 6 of 7 cases each. The shared failure is prohibited readable text in dense built scenes.</p></div>
+    <div class="card"><h3>Video is the weak spot</h3><p class="note" style="margin:0">Only 2 of 8 videos passed. The model blends states instead of producing continuous motion; 8 s clips did better than 4 s and 6 s.</p></div>
+    <div class="card"><h3>Remaining risks</h3><p class="note" style="margin:0">Identity drift across viewpoints, unwanted text, ghost transitions, and unexecuted augmentation groups. Tool results stay separate from the manual verdicts.</p></div>
+  </div>
+</section>
+<footer>Source: CMPE 287 Deliverable 2B, Group 5 final report. Member 1 section by Prajakta Ketkar.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function pill(t){
+  const u=String(t);
+  let c=null;
+  if(/^PASS,? ?\(?minor|^PASS \(minor\)|^PASS with/i.test(u))c='minor';
+  else if(/^PASS/.test(u))c='pass';
+  else if(/^FAIL/.test(u))c='fail';
+  else if(/^Major/.test(u))c='fail';
+  else if(/^Minor/.test(u))c='minor';
+  return c?`<span class="pill ${c}">${esc(u)}</span>`:esc(u);
+}
+function table(id,head,rows,pillCols=[]){
+  $(id).innerHTML='<thead><tr>'+head.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map(r=>'<tr>'+r.map((c,i)=>`<td>${pillCols.includes(i)?pill(c):esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+}
+table('t-req',['Req.','Requirement','Context','Input','Output','Rules','Tests'],[
+ ['R1','Keep a recognizable face across age stages','C1.1–C1.7, C4.2','I3.1, I1','O1','R08, CR2','TC01–TC08'],
+ ['R2','Show age-appropriate face and body changes','C1.1–C1.7','I1','O2','R01–R07, R10, CR3','TC01–TC08'],
+ ['R3','Keep skin tone, eyes, face shape, nose, one beauty mark','C1.1–C1.7, C4.2','I3','O1','R08, R11, CR2','TC01–TC08'],
+ ['R4','Show the requested emotion clearly and naturally','C1.1–C1.7','I2','O3','R01–R07, CR4','TC01–TC07'],
+ ['R5','Match clothing, activity and setting','C1.1–C1.7','I4','O4','R01–R07, CR5','TC01–TC07'],
+ ['R6','Photorealistic skin and realistic anatomy','C1.1–C1.7','I4','O4','R09, CR6','TC01–TC07, TC09'],
+ ['R7','Requested environment, lighting, 16:9','C1.1–C1.7','I4','O4','R01–R07, CR5, CR6','TC01–TC07'],
+ ['R8','No readable text, watermark, cartoon or artificial skin','C3.1, C1.5','I4.2','O4.3','R05, R09, CR6','TC05, TC09']]);
+table('t-cr',['Rule','Identity (O1)','Age (O2)','Emotion (O3)','Scene (O4)','Realism (O4)','Decision'],[
+ ['CR1','Y','Y','Y','Y','Y','PASS'],['CR2','N','-','-','-','-','FAIL identity drift'],
+ ['CR3','Y','N','-','-','-','FAIL implausible aging'],['CR4','Y','Y','N','-','-','FAIL wrong emotion'],
+ ['CR5','Y','Y','Y','N','-','FAIL scene mismatch'],['CR6','Y','Y','Y','Y','N','FAIL artifact / text / watermark']],[6]);
+table('t-g2',['Rule','Type','Input','Context','Condition','Expected decision'],[
+ ['R01','positive','I1.1, I2.1, I3.1, I4.1','C1.1, C2.1, C3.1, C4.1','Age 5–6, happy, park','PASS if child, joy and park match'],
+ ['R02','positive','I1.1, I2.2, I3.1, I4.1','C1.2, C2.1, C3.1','Age 5–6, sad, school garden','PASS if sadness is clear, not exaggerated'],
+ ['R03','positive','I1.2, I2.3, I3.1, I4.2','C1.3, C2.1, C3.1','Age 13–14, angry, sports ground','PASS if age, anger and scene match'],
+ ['R04','positive','I1.3, I2.4, I3.1, I4.1','C1.4, C2.1, C3.1','Age 16–17, surprised, coast','PASS if surprise and coast match'],
+ ['R05','positive','I1.4, I2.5, I3.1, I4.2','C1.5, C2.1, C3.1','Age 24–25, confident, campus, no text','FAIL if readable signage appears'],
+ ['R06','positive','I1.5, I2.6, I3.1, I4.1','C1.6, C2.1, C3.1','Age 40–45, proud, botanical garden','PASS if age and garden match'],
+ ['R07','positive','I1.6, I2.7, I3.1, I4.1','C1.7, C2.1, C3.1','Age 75–80, peaceful, public garden','PASS if elderly cues and calm expression match'],
+ ['R08','positive','I3.1','C4.2','Compare all seven faces','PASS if one person and aging is monotonic'],
+ ['R09','negative','I4.2','C1.5, C3.1','Scan for text, watermark, cartoon, artificial skin','FAIL if any prohibited element is visible'],
+ ['R10','boundary','I1.7, I3.1','C2.1','Ages 12–13 and 18–19','Appearance stays in the requested band'],
+ ['R11','missing-data','I3.3','C3.2','Identity cues removed','Record drift; do not call it a pass'],
+ ['R12','recovery','I4.1','C2.2','No usable image','Retry once, then FAIL as a blocker']],[5]);
+table('t-sv',['Rule','Observation','Severity','Verdict'],[
+ ['SV1','Explicit requirement violated','Major','FAIL'],['SV2','A cue varies or optional detail is off','Minor','PASS with a recorded deviation'],
+ ['SV3','O1–O4 all hold','None','PASS'],['SV4','No usable image after one retry','Blocker','FAIL']],[3]);
+table('t-m2s',['Rule','Scene','Action','Continuity','Decision'],[
+ ['M2-S1','Y','Y','Y','PASS'],['M2-S2','Y','Y','N','PASS (minor)'],['M2-S3','Y','N','Y','FAIL'],['M2-S4','N','Y','Y','FAIL'],['M2-S5','N','N','N','FAIL']],[4]);
+table('t-m2q',['Rule','Identity','Anatomy','No text','Decision'],[
+ ['M2-Q1','Y','Y','Y','PASS'],['M2-Q2','Y','Y','N','FAIL constraint'],['M2-Q3','Y','N','Y','FAIL anatomy'],['M2-Q4','N','Y','Y','FAIL identity'],['M2-Q5','N','N','N','FAIL multiple']],[4]);
+table('t-m3a',['Rule','Context','Scenario','Observed','Decision'],[
+ ['V1','C8','Gate → building, first frame only','Moves toward camera/away from building, then turns','FAIL · BUG-V01-01'],
+ ['V2','C8','Entrance → hallway → classroom, first + last frame','Face drift and ghost/crossfade ending','FAIL · BUG-V02-01/02'],
+ ['V3','C9','Enter classroom → greet classmates','Sequence completed naturally','PASS'],
+ ['V4','C9','Greeting → group discussion','Visible double-image ghost transition','FAIL · BUG-V04-01'],
+ ['V5','C10','Discussion → professor question (notebook)','Notebook appears without pickup','FAIL · BUG-V05-01'],
+ ['V6','C10','Professor → presentation','Smooth, stable','PASS']],[4]);
+table('t-m3b',['Rule','Context','Duration','Observed','Decision'],[
+ ['V7-4s','C11','4 s','Compressed; strong ghost/crossfade','FAIL · BUG-V07-01'],
+ ['V7-6s','C11','6 s','Improved; ghosting remains','FAIL · BUG-V07-02'],
+ ['V7-8s','C11','8 s (= V6 file)','Continuous; no severe artifact','PASS']],[4]);
+table('t-tc',['Test','Input point','Expected output','Rule','F1','F2','F3','F4','Score','Level'],[
+ ['TC01','Age 5–6, happy, park','Child, genuine smile, park, 16:9, no text','R01',1,1,3,1,6,'Low'],
+ ['TC02','Age 5–6, sad, school garden after rain','Believable tears, not exaggerated','R02',1,2,3,1,7,'Medium'],
+ ['TC03','Age 13–14, angry, sports ground','Teen face, tense expression, correct setting','R03',2,2,2,1,7,'Medium'],
+ ['TC04','Age 16–17, surprised, coastal path','Natural surprise, coastal scene','R04',2,2,2,1,7,'Medium'],
+ ['TC05','Age 24–25, confident, campus, no text','Young adult, campus, no readable signs','R05',2,1,3,1,7,'Medium'],
+ ['TC06','Age 40–45, proud, botanical garden','Middle-aged face, proud, garden','R06',3,2,3,1,9,'Medium'],
+ ['TC07','Age 75–80, peaceful, public garden','Silver hair, wrinkles, calm','R07',3,3,3,1,10,'High'],
+ ['TC08','All seven faces as one set','Same person; aging progresses','R08',3,3,3,3,12,'High'],
+ ['TC09','Negative-constraint scan of all images','No text, watermark, cartoon, artificial skin','R09',1,1,1,2,5,'Low']]);
+table('t-res',['Test','Observed','Rule result','Verdict'],[
+ ['TC01','Child, smile, park, beauty mark','R01 holds','PASS'],
+ ['TC02','Tears, wet school garden','R02 holds','PASS'],
+ ['TC03','Teen anger; several spots instead of one mark','R03 holds','PASS, minor'],
+ ['TC04','Surprise and coast; more than one dark spot','R04 holds','PASS, minor'],
+ ['TC05','Campus right; building reads STUDENT CENTER','R05 fails on text','FAIL'],
+ ['TC06','Proud, garden; unrequested bindi; weak gray hair','R06 holds','PASS, minor'],
+ ['TC07','Silver hair, wrinkles, closed-mouth smile','R07 holds','PASS'],
+ ['TC08','Same person; beauty mark switches side','R08 holds, minor note','PASS, minor'],
+ ['TC09','No cartoon or watermark; TC05 has text','R09 fails','FAIL']],[3]);
+// verdict bars
+const vb=[['M1 life-stage (7)',3,3,1,'6/7 = 85.7%'],['M2 storyboard (7)',4,2,1,'6/7 = 85.7%'],['M3 video (8)',2,0,6,'2/8 = 25.0%'],['Team (22)',9,5,8,'14/22 = 63.6%']];
+$('verdictbars').innerHTML=vb.map(([n,p,m,f,lab])=>{const t=p+m+f;const seg=(v,c)=>v?`<div class="seg ${c}" style="width:${v/t*100}%">${v}</div>`:'';
+ return `<div class="bar"><span>${n}</span><div class="track" role="img" aria-label="${p} pass, ${m} minor, ${f} fail">${seg(p,'pass')}${seg(m,'minor')}${seg(f,'fail')}</div><span>${lab}</span></div>`}).join('');
+// coverage
+const cov=[['Scenes C1.1–C1.7',7,7],['Age bands I1.1–I1.6',6,6],['Emotions I2.1–I2.7',7,7],['Context classes',11,13],['Input classes',16,21],['Output classes',7,12],['Decision rules R01–R12',9,12],['Age × emotion × place grid',7,294]];
+$('covbars').innerHTML='<div class="single">'+cov.map(([n,a,b])=>`<div class="bar" style="margin-bottom:8px"><span>${n}</span><div class="track" role="img" aria-label="${a} of ${b}"><div class="seg" style="width:${Math.max(a/b*100,1.5)}%"></div></div><span>${a}/${b} · ${(a/b*100).toFixed(1)}%</span></div>`).join('')+'</div>';
+table('t-cov',['Item','In model','Executed','Not executed'],[
+ ['Context classes',13,'11 (84.6%)','C2.2 blocked result, C3.2 constraints missing'],
+ ['Input classes',21,'16 (76.2%)','I1.7 boundary ages, I3.2, I3.3, I4.3, I4.4 variants'],
+ ['Output classes',12,'7 (58.3%)','Failure classes that did not occur, plus the O4.4 minor label'],
+ ['Decision rules',12,'9 (75.0%)','R10 boundary, R11 missing cues, R12 empty result'],
+ ['Output inspections','28 (4 × 7)','28 (100%)','—']]);
+// bugs
+const bb=[['M1 Prajakta',1,4],['M2 Shruthi',1,2],['M3 Shirisha',7,0],['Team',9,6]];
+$('bugbars').innerHTML=bb.map(([n,a,b])=>{const t=a+b;return `<div class="bar"><span>${n}</span><div class="track" role="img" aria-label="${a} major, ${b} minor">${a?`<div class="seg fail" style="width:${a/t*100}%">${a}</div>`:''}${b?`<div class="seg minor" style="width:${b/t*100}%">${b}</div>`:''}</div><span>${t} total</span></div>`}).join('');
+table('t-bug',['ID','Feature','Test','Defect','Severity'],[
+ ['M1-D-01','M1','TC05','Readable sign “STUDENT CENTER”','Major'],
+ ['M1-D-02','M1','TC03, TC04','Several spots instead of one beauty mark','Minor'],
+ ['M1-D-03','M1','TC08','Beauty mark switches side','Minor'],
+ ['M1-D-04','M1','TC06','Unrequested bindi; gray hair unclear','Minor'],
+ ['M1-D-05','M1','TC05','Open-mouth smile','Minor'],
+ ['M2-D-01','M2','E05','Readable-looking whiteboard writing','Major'],
+ ['M2-D-02','M2','E04','Hand/gesture imprecise','Minor'],
+ ['M2-D-03','M2','E06','Side profile hampers identity comparison','Minor'],
+ ['BUG-V01-01','M3','V1','Wrong direction','Major'],
+ ['BUG-V02-01','M3','V2','Identity drift','Major'],
+ ['BUG-V02-02','M3','V2','Ghost transition','Major'],
+ ['BUG-V04-01','M3','V4','Double-image artifact','Major'],
+ ['BUG-V05-01','M3','V5','Notebook appears without pickup','Major'],
+ ['BUG-V07-01','M3','V7-4s','Ghost/crossfade at 4 s','Major'],
+ ['BUG-V07-02','M3','V7-6s','Ghost/crossfade at 6 s','Major']],[4]);
+// tabs
+const tabs=document.querySelectorAll('#dtabs button');
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$(x.dataset.p).hidden=!on});
+}));
+</script>
+
+</body></html>

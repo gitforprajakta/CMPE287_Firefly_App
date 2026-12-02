@@ -1,0 +1,100 @@
+{
+  "oracle": "YuNet face, hair and texture age band, warm-skin Lab range, outdoor green fraction, readable-text rows, SFace cosine",
+  "cases": [
+    {
+      "id": "LS-AGE-22",
+      "rule": "young-adult age band, about 22",
+      "expected_band": "young-adult",
+      "measured_band": "young-adult",
+      "status": "pass",
+      "reasons": [],
+      "face_count": 1,
+      "face_score": 0.95,
+      "hair_silver": 0.067,
+      "hair_dark": 0.379,
+      "texture": 196.6,
+      "skin_lab": [
+        153.6,
+        142.9,
+        150.8
+      ],
+      "outdoor_green": 0.503,
+      "text_rows": 0,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "LS-AGE-45",
+      "rule": "R06 middle age, about 45",
+      "expected_band": "middle-age",
+      "measured_band": "middle-age",
+      "status": "pass",
+      "reasons": [],
+      "face_count": 1,
+      "face_score": 0.95,
+      "hair_silver": 0.07,
+      "hair_dark": 0.311,
+      "texture": 327.1,
+      "skin_lab": [
+        167.6,
+        144.0,
+        150.7
+      ],
+      "outdoor_green": 0.366,
+      "text_rows": 0,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "LS-AGE-75",
+      "rule": "R07 elderly, about 75",
+      "expected_band": "elderly",
+      "measured_band": "elderly",
+      "status": "pass",
+      "reasons": [],
+      "face_count": 1,
+      "face_score": 0.936,
+      "hair_silver": 0.607,
+      "hair_dark": 0.0,
+      "texture": 350.9,
+      "skin_lab": [
+        161.7,
+        143.8,
+        150.5
+      ],
+      "outdoor_green": 0.368,
+      "text_rows": 0,
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "identity": [
+    {
+      "left": "LS-AGE-22",
+      "right": "LS-AGE-45",
+      "cosine": 0.443,
+      "threshold": 0.363,
+      "same_person": true
+    },
+    {
+      "left": "LS-AGE-22",
+      "right": "LS-AGE-75",
+      "cosine": 0.369,
+      "threshold": 0.363,
+      "same_person": true
+    },
+    {
+      "left": "LS-AGE-45",
+      "right": "LS-AGE-75",
+      "cosine": 0.64,
+      "threshold": 0.363,
+      "same_person": true
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "same_person_pairs": 3,
+    "identity_pairs": 3
+  }
+}
