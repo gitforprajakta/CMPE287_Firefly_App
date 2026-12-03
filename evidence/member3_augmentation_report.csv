@@ -1,0 +1,12 @@
+variant,kind,augmentation,expected,relation_holds,detail,original_scenario,augmented_scenario
+M3-V06__dark,harmless,15% darker picture,no requirement flips between FAIL and not-FAIL,True,unchanged,INCONCLUSIVE,INCONCLUSIVE
+M3-V06__bright,harmless,10% brighter picture,no requirement flips between FAIL and not-FAIL,True,unchanged,INCONCLUSIVE,INCONCLUSIVE
+M3-V06__low_contrast,harmless,contrast reduced to 75%,no requirement flips between FAIL and not-FAIL,True,unchanged,INCONCLUSIVE,INCONCLUSIVE
+M3-V06__blur,harmless,slight Gaussian blur,no requirement flips between FAIL and not-FAIL,True,unchanged,INCONCLUSIVE,INCONCLUSIVE
+M3-V06__noise,harmless,temporal camera noise,no requirement flips between FAIL and not-FAIL,False,flipped: M3-R4 PASS (minor)->FAIL,INCONCLUSIVE,FAIL
+M3-V06__compressed,harmless,re-encoded at low quality (CRF 35),no requirement flips between FAIL and not-FAIL,True,unchanged,INCONCLUSIVE,INCONCLUSIVE
+M3-V06__ghost,injected defect,abrupt double image: 50% blend with the frame 1 s earlier for 8 frames at 3.0 s,M3-R4 become FAIL,True,detected (R8 ghosting rule: PASS (minor)),INCONCLUSIVE,FAIL
+M3-V06__crossfade,injected defect,"gradual crossfade at 3.0 s: blend with the frame 1 s later, fading in to 50% and out over 16 frames",M3-R4 become FAIL,False,not detected: M3-R4=PASS (minor) (R8 ghosting rule: PASS (minor)),INCONCLUSIVE,INCONCLUSIVE
+M3-V06__cut,injected defect,hard cut at 4.0 s to the V01 outdoor scene for the rest of the clip,M3-R4 become FAIL,True,detected,INCONCLUSIVE,FAIL
+M3-V06__freeze,injected defect,"same frame held for 1.0 s at 3.0 s (next frames dropped, length unchanged)",M3-R5 become FAIL,True,detected,INCONCLUSIVE,FAIL
+M3-V06__flicker,injected defect,brightness jumps +/-25% on alternating frames for 0.5 s at 3.0 s,M3-R6 become FAIL,True,detected,INCONCLUSIVE,FAIL
