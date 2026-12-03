@@ -12,7 +12,7 @@ each verdict changed (or did not change) the way it should. Two kinds of augment
    Expected: the requirement that covers that defect becomes FAIL (R4, R4, R4, R5, R6 respectively).
    R8 (severe ghosting) only fails for ghosts covering >= 15% of the frame; its verdict is reported alongside.
 
-  python scripts/augment_member3_videos.py                 # default: V03 + V04 harmless, V06 defects
+  python scripts/augment_member3_videos.py                 # default: V06 (harmless changes + injected defects)
   python scripts/augment_member3_videos.py --sources M3-V03 --defect-source M3-V06 --only-variants dark,ghost
 
 Outputs: evidence/videos/member3/augmented/*.mp4 (regenerated on every run; not committed),
@@ -130,7 +130,7 @@ def is_fail(verdict: str) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Augment Member 3 videos in code and re-run the video oracle on them.")
-    ap.add_argument("--sources", default="M3-V03,M3-V04", help="cases that get the harmless changes")
+    ap.add_argument("--sources", default="M3-V06", help="cases that get the harmless changes")
     ap.add_argument("--defect-source", default="M3-V06", help="clean case that gets the injected defects")
     ap.add_argument("--cut-from", default="M3-V01", help="case whose frames are spliced in for the hard cut")
     ap.add_argument("--only-variants", default="", help="comma list, e.g. dark,ghost (default: all)")
