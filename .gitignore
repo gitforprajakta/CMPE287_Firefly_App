@@ -7,3 +7,9 @@ __pycache__/
 .firefly_chrome_debug/
 evidence/images/generated/
 evidence/images/_extracted_tc/
+
+# Member 3 video oracle: local model caches and scratch runs
+.hf_cache/
+evidence/video_runs/debug/
+evidence/video_runs/pytest_run/
+evidence/video_runs/adhoc_*/

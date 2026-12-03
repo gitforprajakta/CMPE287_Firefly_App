@@ -1,0 +1,5 @@
+defect_id,run_label,case_id,scenario,requirement,output_class,severity,timestamps_s,description,evidence_dir,detected_by
+AUTO-M3-V02-M3-R4,Video_Run_2,M3-V02,V2,M3-R4,O3,Major,6.291666666666667;6.416666666666667,crossfade_ghost 6.291666666666667-6.416666666666667 s (area 0.8657),evidence/video_runs/Video_Run_2/M3-V02,automated oracle (no manual review)
+AUTO-M3-V02-M3-R8,Video_Run_2,M3-V02,V2,M3-R8,O6,Major,6.291666666666667,severe double-image/ghosting: crossfade_ghost 6.291666666666667-6.416666666666667 s (area 0.8657),evidence/video_runs/Video_Run_2/M3-V02,automated oracle (no manual review)
+AUTO-M3-V04-M3-R4,Video_Run_2,M3-V04,V4,M3-R4,O3,Major,4.958;5.0;5.125;5.208,crossfade_ghost 5.0-5.125 s (area 0.5662); fine_ghost 4.958-5.208 s (area 0.3462),evidence/video_runs/Video_Run_2/M3-V04,automated oracle (no manual review)
+AUTO-M3-V04-M3-R8,Video_Run_2,M3-V04,V4,M3-R8,O6,Major,4.958;5.0,severe double-image/ghosting: crossfade_ghost 5.0-5.125 s (area 0.5662); fine_ghost 4.958-5.208 s (area 0.3462),evidence/video_runs/Video_Run_2/M3-V04,automated oracle (no manual review)

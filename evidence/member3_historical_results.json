@@ -1,0 +1,22 @@
+{
+  "source": "Adobe Firefly Video Testing - Member 3 Test Execution Log (manual execution, before automation)",
+  "usage": "POST-HOC COMPARISON ONLY. Read exclusively by scripts/run_member3_video.py compare-history after an independent automated run has finished. Never read by video_checks/* (enforced by tests/test_video_framework_selftest.py::test_no_historical_labels_in_evaluator_inputs).",
+  "cases": {
+    "M3-V01": {"result": "FAIL", "bugs": ["BUG-V01-01"], "requirements_implicated": ["M3-R3"],
+               "notes": "Incorrect initial movement direction: student first moves toward the camera / away from the building, then turns and proceeds toward the building."},
+    "M3-V02": {"result": "FAIL", "bugs": ["BUG-V02-01", "BUG-V02-02"], "requirements_implicated": ["M3-R1", "M3-R4", "M3-R8"],
+               "notes": "Facial identity drifts when the face becomes visible; hallway-to-classroom ending uses an obvious ghost/crossfade transition."},
+    "M3-V03": {"result": "PASS", "bugs": [], "requirements_implicated": [],
+               "notes": "Enters, approaches classmates, slows down and greets naturally; face, outfit, backpack, setting consistent."},
+    "M3-V04": {"result": "FAIL", "bugs": ["BUG-V04-01"], "requirements_implicated": ["M3-R4", "M3-R8"],
+               "notes": "Greeting-to-discussion occurs, but a visible double-image / ghost transition appears mid-sequence."},
+    "M3-V05": {"result": "FAIL", "bugs": ["BUG-V05-01"], "requirements_implicated": ["M3-R7"],
+               "notes": "Notebook appears during the sequence without a clear pickup action (object persistence)."},
+    "M3-V06": {"result": "PASS", "bugs": [], "requirements_implicated": [],
+               "notes": "Smooth professor-to-presentation transition; also the V7 8-second baseline."},
+    "M3-V07-4s": {"result": "FAIL", "bugs": ["BUG-V07-01"], "requirements_implicated": ["M3-R3", "M3-R4", "M3-R8", "M3-R9"],
+               "notes": "Compressed movement with a strong ghost/crossfade transition instead of a natural walk."},
+    "M3-V07-6s": {"result": "FAIL", "bugs": ["BUG-V07-02"], "requirements_implicated": ["M3-R4", "M3-R8", "M3-R9"],
+               "notes": "Better than 4 s but visible ghosting/crossfade remains during the transition."}
+  }
+}

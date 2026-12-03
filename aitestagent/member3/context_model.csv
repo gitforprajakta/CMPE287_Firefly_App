@@ -1,0 +1,5 @@
+id,name,cases
+C8,Outdoor to indoor,M3-V01 M3-V02
+C9,Classroom entry / peers,M3-V03 M3-V04
+C10,Academic interaction,M3-V05 M3-V06
+C11,Duration stress,M3-V07-4s M3-V07-6s

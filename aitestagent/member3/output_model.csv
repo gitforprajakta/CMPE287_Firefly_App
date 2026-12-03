@@ -1,0 +1,7 @@
+id,name,requirements
+O1,Identity / appearance,M3-R1 M3-R2
+O2,Action / direction,M3-R3 M3-R9
+O3,Temporal / spatial continuity,M3-R4
+O4,Interaction / environment,M3-R5 M3-R6
+O5,Object persistence,M3-R7
+O6,Visual quality,M3-R8 M3-R9

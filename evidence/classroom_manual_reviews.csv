@@ -1,0 +1,8 @@
+test_id,manual_feature_verdict,identity_consistent,clothing_consistent,scene_correct,action_correct,emotion_correct,continuity_correct,severity,review_note
+E01,PASS,NOT_APPLICABLE,NOT_APPLICABLE,PASS,NOT_APPLICABLE,NOT_APPLICABLE,PASS,NONE,Classroom setup is realistic.
+E02,PASS,PASS,PASS,PASS,PASS,PASS,PASS,NONE,Student is walking toward the university building.
+E03,PASS,PASS,PASS,PASS,PASS,PASS,PASS,NONE,Student is entering the classroom.
+E04,PASS,PASS,PASS,PASS,PASS,PASS,PASS,NONE,Student is greeting classmates.
+E05,PASS,PASS,PASS,PASS,PASS,PASS,PASS,NONE,Group discussion is visible.
+E06,PASS,PASS,PASS,PASS,PASS,PASS,PASS,NONE,Student is asking the professor a question.
+E07,PASS,PASS,PASS,PASS,PASS,PASS,PASS,NONE,Student is presenting to the class.

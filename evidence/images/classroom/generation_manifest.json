@@ -1,0 +1,44 @@
+[
+  {
+    "test_id": "E01",
+    "prompt_file": "prompts/classroom_storyboard/E01.txt",
+    "downloaded_file": "evidence/images/classroom/E01-20261202-132812-net2.png",
+    "canonical_file": "evidence/images/classroom/E01.png"
+  },
+  {
+    "test_id": "E02",
+    "prompt_file": "prompts/classroom_storyboard/E02.txt",
+    "downloaded_file": "evidence/images/classroom/E02-20261202-132832-net2.png",
+    "canonical_file": "evidence/images/classroom/E02.png"
+  },
+  {
+    "test_id": "E03",
+    "prompt_file": "prompts/classroom_storyboard/E03.txt",
+    "downloaded_file": "evidence/images/classroom/E03-20261202-132852-net2.png",
+    "canonical_file": "evidence/images/classroom/E03.png"
+  },
+  {
+    "test_id": "E04",
+    "prompt_file": "prompts/classroom_storyboard/E04.txt",
+    "downloaded_file": "evidence/images/classroom/E04-20261202-132911-net2.png",
+    "canonical_file": "evidence/images/classroom/E04.png"
+  },
+  {
+    "test_id": "E05",
+    "prompt_file": "prompts/classroom_storyboard/E05.txt",
+    "downloaded_file": "evidence/images/classroom/E05-20261202-132930-net2.png",
+    "canonical_file": "evidence/images/classroom/E05.png"
+  },
+  {
+    "test_id": "E06",
+    "prompt_file": "prompts/classroom_storyboard/E06.txt",
+    "downloaded_file": "evidence/images/classroom/E06-20261202-132952-net2.png",
+    "canonical_file": "evidence/images/classroom/E06.png"
+  },
+  {
+    "test_id": "E07",
+    "prompt_file": "prompts/classroom_storyboard/E07.txt",
+    "downloaded_file": "evidence/images/classroom/E07-20261202-133011-net2.png",
+    "canonical_file": "evidence/images/classroom/E07.png"
+  }
+]

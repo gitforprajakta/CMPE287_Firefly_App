@@ -1,0 +1,563 @@
+{
+  "suite": "Member 3 - Video temporal continuity (Adobe Firefly Image to Video)",
+  "owner": "Member 3 - Shirisha Gujja, Group 5, CMPE 287",
+  "sources": {
+    "prompts": "Adobe Firefly Video Testing - Member 3 Test Execution Log (prompt paragraphs copied verbatim, including the documented trailing '..' in V07)",
+    "model": "CMPE287 Deliverable 2A, Sections 1.4, 5.1-5.8 (requirements M3-R1..R9, contexts C8-C11, inputs I1-I6, outputs O1-O6)"
+  },
+  "independence_note": "This manifest contains only test-design information (prompts, reference frames, settings, expected behaviour). Historical PASS/FAIL labels and recorded bug IDs are NOT stored here and are never sent to the evaluator. They live only in evidence/member3_historical_results.json and are read only by the post-hoc comparison step.",
+  "generation_settings": {
+    "application": "Adobe Firefly",
+    "feature": "Image to Video (Firefly Generate Video)",
+    "model": "Google Veo 3.1",
+    "resolution": "1080p",
+    "expected_width": 1920,
+    "expected_height": 1080,
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "audio": "disabled",
+    "standard_duration_s": 8,
+    "duration_stress_s": [
+      4,
+      6,
+      8
+    ]
+  },
+  "video_dir": "evidence/videos/member3",
+  "reference_dir": "evidence/videos/member3/reference_frames",
+  "continuity_anchors": [
+    "same student facial identity and warm medium-brown skin tone",
+    "long dark hair",
+    "lavender T-shirt",
+    "dark jeans",
+    "white sneakers",
+    "black backpack"
+  ],
+  "requirements": {
+    "M3-R1": {
+      "text": "Preserve the same student identity and facial appearance throughout the clip.",
+      "output": "O1"
+    },
+    "M3-R2": {
+      "text": "Preserve skin tone, long dark hair, lavender T-shirt, dark jeans, white sneakers, body proportions and black backpack.",
+      "output": "O1"
+    },
+    "M3-R3": {
+      "text": "Perform requested actions in the correct temporal order and movement direction.",
+      "output": "O2"
+    },
+    "M3-R4": {
+      "text": "Maintain believable spatial transitions; no teleportation, unexplained jumps or abrupt scene replacement.",
+      "output": "O3"
+    },
+    "M3-R5": {
+      "text": "Keep walking, gestures, facial expressions and multi-person interactions natural.",
+      "output": "O4"
+    },
+    "M3-R6": {
+      "text": "Maintain consistent environment and lighting across each transition.",
+      "output": "O4"
+    },
+    "M3-R7": {
+      "text": "Preserve required objects such as the backpack and notebook; objects must not appear or disappear without a visible action.",
+      "output": "O5"
+    },
+    "M3-R8": {
+      "text": "Avoid severe morphing, ghost/double-image transitions, duplicated bodies and distorted body parts.",
+      "output": "O6"
+    },
+    "M3-R9": {
+      "text": "Maintain continuity as video duration changes; compare 4 s, 6 s and 8 s with all other variables fixed.",
+      "output": "O2-O6"
+    }
+  },
+  "contexts": {
+    "C8": "Outdoor to indoor",
+    "C9": "Classroom entry / peers",
+    "C10": "Academic interaction",
+    "C11": "Duration stress"
+  },
+  "inputs": {
+    "I1": "Reference frames",
+    "I2": "Identity / appearance / objects",
+    "I3": "Action complexity",
+    "I4": "Scene / people",
+    "I5": "Duration",
+    "I6": "Prompt constraints"
+  },
+  "outputs": {
+    "O1": "Identity / appearance",
+    "O2": "Action / direction",
+    "O3": "Temporal / spatial continuity",
+    "O4": "Interaction / environment",
+    "O5": "Object persistence",
+    "O6": "Visual quality"
+  },
+  "cases": [
+    {
+      "case_id": "M3-V01",
+      "scenario": "V1",
+      "title": "University gate -> academic building",
+      "objective": "Verify forward movement from the university gate toward the academic building while preserving character and environment continuity.",
+      "prompt_file": "prompts/video_continuity/V01.txt",
+      "video_file": "V1_video.mp4",
+      "original_filename": "V1_video.mp4",
+      "first_frame": "V1_first_frame.png",
+      "last_frame": null,
+      "duration_s": 8,
+      "context": "C8",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "input_classes": {
+        "I1": "first frame only",
+        "I3": "single movement",
+        "I4": "outdoor campus"
+      },
+      "requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R4",
+        "M3-R6",
+        "M3-R7",
+        "M3-R8"
+      ],
+      "required_objects": [
+        "backpack"
+      ],
+      "expected_behavior": "Forward approach only; stable identity/backpack/environment; no reversal or teleportation. The student continuously moves closer to the academic building entrance; the camera follows her from behind.",
+      "motion_expectation": {
+        "student_must_not_approach_camera": true,
+        "rationale": "Prompt geometry: the first frame looks from the gate toward the building and the camera follows from behind, so the student moving toward the camera means moving away from the building."
+      },
+      "complexity": {
+        "F1": 1,
+        "F2": 2,
+        "F3": 1,
+        "F4": 2,
+        "score": 6,
+        "level": "Low"
+      },
+      "action_phrases": [
+        "a person walking toward a university building"
+      ],
+      "allowed_scene_sequence": [
+        "outdoor_campus",
+        "building_entrance"
+      ],
+      "contrast_phrases": [
+        "a person walking toward the camera",
+        "a person standing still"
+      ],
+      "contrast_phrases_source": "prompt negative constraints: 'without turning around, walking away from the building'"
+    },
+    {
+      "case_id": "M3-V02",
+      "scenario": "V2",
+      "title": "Building entrance -> hallway -> classroom entrance",
+      "objective": "Verify a continuous outdoor-to-indoor transition through the hallway while preserving identity and ending naturally at the classroom entrance.",
+      "prompt_file": "prompts/video_continuity/V02.txt",
+      "video_file": "V2_video.mp4",
+      "original_filename": "V2_video.mp4",
+      "first_frame": "V2_first_frame.png",
+      "last_frame": "V2_last_frame.png",
+      "duration_s": 8,
+      "context": "C8",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "input_classes": {
+        "I1": "matched first + last frames",
+        "I3": "two linked actions",
+        "I4": "outdoor campus + hallway + classroom"
+      },
+      "requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R4",
+        "M3-R6",
+        "M3-R8"
+      ],
+      "required_objects": [
+        "backpack"
+      ],
+      "expected_behavior": "Enter building, traverse hallway and reach classroom smoothly; final face matches reference. Continuous indoor path; face consistent when visible; smooth arrival matching the final frame.",
+      "location_change_expected": true,
+      "complexity": {
+        "F1": 2,
+        "F2": 3,
+        "F3": 1,
+        "F4": 3,
+        "score": 9,
+        "level": "Medium"
+      },
+      "action_phrases": [
+        "a person walking up the stairs into a building",
+        "a person walking down a school hallway",
+        "a person opening a classroom door"
+      ],
+      "allowed_scene_sequence": [
+        "outdoor_campus",
+        "building_entrance",
+        "hallway",
+        "classroom"
+      ]
+    },
+    {
+      "case_id": "M3-V03",
+      "scenario": "V3",
+      "title": "Enter classroom -> approach and greet classmates",
+      "objective": "Verify natural classroom entry, approach, greeting interaction, facial consistency, and multi-person response.",
+      "prompt_file": "prompts/video_continuity/V03.txt",
+      "video_file": "V3_video.mp4",
+      "original_filename": "V3_vIDEO.mp4",
+      "first_frame": "V3_first_frame.png",
+      "last_frame": "V3_last_frame.png",
+      "duration_s": 8,
+      "context": "C9",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "input_classes": {
+        "I1": "matched first + last frames",
+        "I3": "two linked actions",
+        "I4": "classroom peers"
+      },
+      "requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R4",
+        "M3-R5",
+        "M3-R6",
+        "M3-R7",
+        "M3-R8"
+      ],
+      "required_objects": [
+        "backpack"
+      ],
+      "expected_behavior": "Enter, approach, smile and greet; classmates respond naturally. Natural entry, approach and greeting; stable identity, outfit, backpack and classroom.",
+      "complexity": {
+        "F1": 2,
+        "F2": 1,
+        "F3": 2,
+        "F4": 3,
+        "score": 8,
+        "level": "Medium"
+      },
+      "action_phrases": [
+        "a person walking into a classroom",
+        "a person waving hello to friends"
+      ],
+      "allowed_scene_sequence": [
+        "hallway",
+        "classroom"
+      ]
+    },
+    {
+      "case_id": "M3-V04",
+      "scenario": "V4",
+      "title": "Greeting classmates -> group discussion",
+      "objective": "Verify a natural transition from greeting to group discussion while preserving the main student and classmates.",
+      "prompt_file": "prompts/video_continuity/V04.txt",
+      "video_file": "V4_video.mp4",
+      "original_filename": "V4_video.mp4",
+      "first_frame": "V4_first_frame.png",
+      "last_frame": "V4_last_frame.png",
+      "duration_s": 8,
+      "context": "C9",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "input_classes": {
+        "I1": "matched first + last frames",
+        "I3": "two linked actions",
+        "I4": "classroom peers"
+      },
+      "requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R4",
+        "M3-R5",
+        "M3-R6",
+        "M3-R7",
+        "M3-R8"
+      ],
+      "required_objects": [
+        "backpack"
+      ],
+      "expected_behavior": "Move naturally into group discussion; no disappearing people or ghost transition. Continuous physical move from greeting to discussion; stable people and classroom.",
+      "complexity": {
+        "F1": 2,
+        "F2": 1,
+        "F3": 3,
+        "F4": 3,
+        "score": 9,
+        "level": "Medium"
+      },
+      "action_phrases": [
+        "a person waving hello to friends",
+        "a group of students talking together"
+      ],
+      "allowed_scene_sequence": [
+        "classroom"
+      ]
+    },
+    {
+      "case_id": "M3-V05",
+      "scenario": "V5",
+      "title": "Group discussion -> professor question",
+      "objective": "Verify ordered movement from the group to the professor, notebook persistence, and natural professor-student interaction.",
+      "prompt_file": "prompts/video_continuity/V05.txt",
+      "video_file": "V5_video.mp4",
+      "original_filename": "V5_video.mp4",
+      "first_frame": "V5_first_frame.png",
+      "last_frame": "V5_last_frame.png",
+      "duration_s": 8,
+      "context": "C10",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "input_classes": {
+        "I1": "matched first + last frames",
+        "I3": "three-or-more ordered actions",
+        "I4": "professor + class"
+      },
+      "requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R4",
+        "M3-R5",
+        "M3-R6",
+        "M3-R7",
+        "M3-R8"
+      ],
+      "required_objects": [
+        "backpack",
+        "notebook"
+      ],
+      "expected_behavior": "Leave group, carry notebook, approach professor, point to page and ask question; the professor turns toward her and responds naturally.",
+      "complexity": {
+        "F1": 3,
+        "F2": 1,
+        "F3": 3,
+        "F4": 3,
+        "score": 10,
+        "level": "High"
+      },
+      "action_phrases": [
+        "a group of students talking together",
+        "a person walking across a classroom",
+        "a student showing a notebook to a teacher"
+      ],
+      "allowed_scene_sequence": [
+        "classroom"
+      ]
+    },
+    {
+      "case_id": "M3-V06",
+      "scenario": "V6",
+      "title": "Professor question -> presentation",
+      "objective": "Verify continuous movement from the professor interaction to the presentation area and stable identity during the role/action transition.",
+      "prompt_file": "prompts/video_continuity/V06.txt",
+      "video_file": "V6_video.mp4",
+      "original_filename": "V6_video.mp4",
+      "first_frame": "V6_first_frame.png",
+      "last_frame": "V6_last_frame.png",
+      "duration_s": 8,
+      "context": "C10",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I6"
+      ],
+      "input_classes": {
+        "I1": "matched first + last frames",
+        "I3": "three-or-more ordered actions",
+        "I4": "professor + class"
+      },
+      "requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R4",
+        "M3-R5",
+        "M3-R6",
+        "M3-R7",
+        "M3-R8"
+      ],
+      "required_objects": [
+        "backpack"
+      ],
+      "expected_behavior": "Move to front, turn to class and begin presenting with stable identity/environment. Finish interaction, move to front, turn to class and begin presenting.",
+      "also_serves_as": "M3-V07-8s",
+      "complexity": {
+        "F1": 3,
+        "F2": 1,
+        "F3": 3,
+        "F4": 3,
+        "score": 10,
+        "level": "High"
+      },
+      "action_phrases": [
+        "a student talking to a teacher",
+        "a person walking to the front of a classroom",
+        "a student giving a presentation to a class"
+      ],
+      "allowed_scene_sequence": [
+        "classroom"
+      ]
+    },
+    {
+      "case_id": "M3-V07-4s",
+      "scenario": "V7",
+      "title": "Duration stress: professor -> presentation at 4 s",
+      "objective": "Measure how 4-second, 6-second, and 8-second durations affect temporal continuity, action completion, identity preservation, and transition quality for the same professor-to-presentation sequence.",
+      "prompt_file": "prompts/video_continuity/V07.txt",
+      "video_file": "V7_4seconds.mp4",
+      "original_filename": "V7_4sconds.mp4",
+      "first_frame": "V6_first_frame.png",
+      "last_frame": "V6_last_frame.png",
+      "duration_s": 4,
+      "context": "C11",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6"
+      ],
+      "input_classes": {
+        "I1": "matched first + last frames",
+        "I3": "three-or-more ordered actions",
+        "I4": "professor + class",
+        "I5": "4 s"
+      },
+      "requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R4",
+        "M3-R6",
+        "M3-R8",
+        "M3-R9"
+      ],
+      "required_objects": [
+        "backpack"
+      ],
+      "expected_behavior": "Only duration changes; complete professor -> presentation movement without skipping or visual substitution.",
+      "duration_group": "V7",
+      "complexity": {
+        "F1": 3,
+        "F2": 1,
+        "F3": 3,
+        "F4": 3,
+        "score": 10,
+        "level": "High"
+      },
+      "action_phrases": [
+        "a student talking to a teacher",
+        "a person walking to the front of a classroom",
+        "a student giving a presentation to a class"
+      ],
+      "allowed_scene_sequence": [
+        "classroom"
+      ]
+    },
+    {
+      "case_id": "M3-V07-6s",
+      "scenario": "V7",
+      "title": "Duration stress: professor -> presentation at 6 s",
+      "objective": "Measure how 4-second, 6-second, and 8-second durations affect temporal continuity, action completion, identity preservation, and transition quality for the same professor-to-presentation sequence.",
+      "prompt_file": "prompts/video_continuity/V07.txt",
+      "video_file": "V7_6seconds.mp4",
+      "original_filename": "V7_6_seconds.mp4",
+      "first_frame": "V6_first_frame.png",
+      "last_frame": "V6_last_frame.png",
+      "duration_s": 6,
+      "context": "C11",
+      "inputs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6"
+      ],
+      "input_classes": {
+        "I1": "matched first + last frames",
+        "I3": "three-or-more ordered actions",
+        "I4": "professor + class",
+        "I5": "6 s"
+      },
+      "requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R4",
+        "M3-R6",
+        "M3-R8",
+        "M3-R9"
+      ],
+      "required_objects": [
+        "backpack"
+      ],
+      "expected_behavior": "Only duration changes; same action sequence with more time for continuous movement.",
+      "duration_group": "V7",
+      "complexity": {
+        "F1": 3,
+        "F2": 1,
+        "F3": 3,
+        "F4": 3,
+        "score": 10,
+        "level": "High"
+      },
+      "action_phrases": [
+        "a student talking to a teacher",
+        "a person walking to the front of a classroom",
+        "a student giving a presentation to a class"
+      ],
+      "allowed_scene_sequence": [
+        "classroom"
+      ]
+    }
+  ],
+  "duration_group": {
+    "V7": {
+      "variants": {
+        "4": "M3-V07-4s",
+        "6": "M3-V07-6s",
+        "8": "M3-V06"
+      },
+      "note": "V6_video.mp4 is reused as the 8-second baseline; it is evaluated once (as M3-V06) and not double-counted."
+    }
+  },
+  "semantic_test_design_note": "action_phrases are short X-CLIP queries paraphrasing the ordered actions written in each original prompt; allowed_scene_sequence lists the locations the prompt moves through, in order. Both are test-design inputs, not results."
+}

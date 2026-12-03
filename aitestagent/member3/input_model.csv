@@ -1,0 +1,7 @@
+id,name,observed_classes
+I1,Reference frames,first frame only; matched first + last frames
+I2,Identity / appearance / objects,
+I3,Action complexity,single movement; three-or-more ordered actions; two linked actions
+I4,Scene / people,classroom peers; outdoor campus; outdoor campus + hallway + classroom; professor + class
+I5,Duration,4 s; 6 s
+I6,Prompt constraints,

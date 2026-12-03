@@ -1,0 +1,60 @@
+case_id,scenario,context,context_name,inputs,requirement,output_class,output_name,executed,verdict,automated,complexity_score,complexity_level
+M3-V01,V1,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R1,O1,Identity / appearance,True,PASS,yes,6,Low
+M3-V01,V1,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R2,O1,Identity / appearance,True,INCONCLUSIVE,yes,6,Low
+M3-V01,V1,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R3,O2,Action / direction,True,PASS,yes,6,Low
+M3-V01,V1,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R4,O3,Temporal / spatial continuity,True,PASS,yes,6,Low
+M3-V01,V1,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R6,O4,Interaction / environment,True,PASS,yes,6,Low
+M3-V01,V1,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R7,O5,Object persistence,True,PASS,yes,6,Low
+M3-V01,V1,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R8,O6,Visual quality,True,PASS,yes,6,Low
+M3-V02,V2,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R1,O1,Identity / appearance,True,INCONCLUSIVE,yes,9,Medium
+M3-V02,V2,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R2,O1,Identity / appearance,True,INCONCLUSIVE,yes,9,Medium
+M3-V02,V2,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R3,O2,Action / direction,True,INCONCLUSIVE,yes,9,Medium
+M3-V02,V2,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R4,O3,Temporal / spatial continuity,True,FAIL,yes,9,Medium
+M3-V02,V2,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R6,O4,Interaction / environment,True,PASS,yes,9,Medium
+M3-V02,V2,C8,Outdoor to indoor,I1 I2 I3 I4 I6,M3-R8,O6,Visual quality,True,FAIL,yes,9,Medium
+M3-V03,V3,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R1,O1,Identity / appearance,True,PASS,yes,8,Medium
+M3-V03,V3,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R2,O1,Identity / appearance,True,PASS,yes,8,Medium
+M3-V03,V3,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R3,O2,Action / direction,True,INCONCLUSIVE,yes,8,Medium
+M3-V03,V3,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R4,O3,Temporal / spatial continuity,True,PASS,yes,8,Medium
+M3-V03,V3,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R5,O4,Interaction / environment,True,INCONCLUSIVE,yes,8,Medium
+M3-V03,V3,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R6,O4,Interaction / environment,True,PASS,yes,8,Medium
+M3-V03,V3,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R7,O5,Object persistence,True,PASS,yes,8,Medium
+M3-V03,V3,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R8,O6,Visual quality,True,PASS,yes,8,Medium
+M3-V04,V4,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R1,O1,Identity / appearance,True,PASS,yes,9,Medium
+M3-V04,V4,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R2,O1,Identity / appearance,True,PASS,yes,9,Medium
+M3-V04,V4,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R3,O2,Action / direction,True,PASS,yes,9,Medium
+M3-V04,V4,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R4,O3,Temporal / spatial continuity,True,FAIL,yes,9,Medium
+M3-V04,V4,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R5,O4,Interaction / environment,True,PASS,yes,9,Medium
+M3-V04,V4,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R6,O4,Interaction / environment,True,PASS,yes,9,Medium
+M3-V04,V4,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R7,O5,Object persistence,True,PASS,yes,9,Medium
+M3-V04,V4,C9,Classroom entry / peers,I1 I2 I3 I4 I6,M3-R8,O6,Visual quality,True,FAIL,yes,9,Medium
+M3-V05,V5,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R1,O1,Identity / appearance,True,PASS,yes,10,High
+M3-V05,V5,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R2,O1,Identity / appearance,True,PASS,yes,10,High
+M3-V05,V5,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R3,O2,Action / direction,True,INCONCLUSIVE,yes,10,High
+M3-V05,V5,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R4,O3,Temporal / spatial continuity,True,INCONCLUSIVE,yes,10,High
+M3-V05,V5,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R5,O4,Interaction / environment,True,PASS,yes,10,High
+M3-V05,V5,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R6,O4,Interaction / environment,True,PASS,yes,10,High
+M3-V05,V5,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R7,O5,Object persistence,True,PASS,yes,10,High
+M3-V05,V5,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R8,O6,Visual quality,True,PASS,yes,10,High
+M3-V06,V6,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R1,O1,Identity / appearance,True,INCONCLUSIVE,yes,10,High
+M3-V06,V6,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R2,O1,Identity / appearance,True,INCONCLUSIVE,yes,10,High
+M3-V06,V6,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R3,O2,Action / direction,True,INCONCLUSIVE,yes,10,High
+M3-V06,V6,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R4,O3,Temporal / spatial continuity,True,PASS (minor),yes,10,High
+M3-V06,V6,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R5,O4,Interaction / environment,True,INCONCLUSIVE,yes,10,High
+M3-V06,V6,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R6,O4,Interaction / environment,True,PASS,yes,10,High
+M3-V06,V6,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R7,O5,Object persistence,True,PASS,yes,10,High
+M3-V06,V6,C10,Academic interaction,I1 I2 I3 I4 I6,M3-R8,O6,Visual quality,True,PASS (minor),yes,10,High
+M3-V07-4s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R1,O1,Identity / appearance,True,INCONCLUSIVE,yes,10,High
+M3-V07-4s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R2,O1,Identity / appearance,True,INCONCLUSIVE,yes,10,High
+M3-V07-4s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R3,O2,Action / direction,True,INCONCLUSIVE,yes,10,High
+M3-V07-4s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R4,O3,Temporal / spatial continuity,True,PASS,yes,10,High
+M3-V07-4s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R6,O4,Interaction / environment,True,PASS,yes,10,High
+M3-V07-4s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R8,O6,Visual quality,True,PASS,yes,10,High
+M3-V07-4s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R9,O2-O6,O2-O6,True,INCONCLUSIVE,yes,10,High
+M3-V07-6s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R1,O1,Identity / appearance,True,INCONCLUSIVE,yes,10,High
+M3-V07-6s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R2,O1,Identity / appearance,True,INCONCLUSIVE,yes,10,High
+M3-V07-6s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R3,O2,Action / direction,True,INCONCLUSIVE,yes,10,High
+M3-V07-6s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R4,O3,Temporal / spatial continuity,True,PASS,yes,10,High
+M3-V07-6s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R6,O4,Interaction / environment,True,PASS,yes,10,High
+M3-V07-6s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R8,O6,Visual quality,True,PASS,yes,10,High
+M3-V07-6s,V7,C11,Duration stress,I1 I2 I3 I4 I5 I6,M3-R9,O2-O6,O2-O6,True,INCONCLUSIVE,yes,10,High

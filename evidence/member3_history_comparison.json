@@ -1,0 +1,177 @@
+{
+  "report": "evidence/Video_Run_1.json",
+  "run_label": "Video_Run_1",
+  "note": "Computed after the automated run finished; historical results were not evaluator inputs.",
+  "scenario_agreement": "2/8",
+  "disagreements": [],
+  "automation_undecided": [
+    "M3-V01",
+    "M3-V03",
+    "M3-V05",
+    "M3-V06",
+    "M3-V07-4s",
+    "M3-V07-6s"
+  ],
+  "cases": [
+    {
+      "case_id": "M3-V01",
+      "manual_result": "FAIL",
+      "manual_bugs": [
+        "BUG-V01-01"
+      ],
+      "automated_scenario_verdict": "INCONCLUSIVE",
+      "agreement": "automation undecided",
+      "manual_requirements_implicated": [
+        "M3-R3"
+      ],
+      "automated_fail_requirements": [],
+      "requirement_overlap": [],
+      "automated_inconclusive_requirements": [
+        "M3-R2"
+      ]
+    },
+    {
+      "case_id": "M3-V02",
+      "manual_result": "FAIL",
+      "manual_bugs": [
+        "BUG-V02-01",
+        "BUG-V02-02"
+      ],
+      "automated_scenario_verdict": "FAIL",
+      "agreement": "agree",
+      "manual_requirements_implicated": [
+        "M3-R1",
+        "M3-R4",
+        "M3-R8"
+      ],
+      "automated_fail_requirements": [
+        "M3-R4",
+        "M3-R8"
+      ],
+      "requirement_overlap": [
+        "M3-R4",
+        "M3-R8"
+      ],
+      "automated_inconclusive_requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3"
+      ]
+    },
+    {
+      "case_id": "M3-V03",
+      "manual_result": "PASS",
+      "manual_bugs": [],
+      "automated_scenario_verdict": "INCONCLUSIVE",
+      "agreement": "automation undecided",
+      "manual_requirements_implicated": [],
+      "automated_fail_requirements": [],
+      "requirement_overlap": [],
+      "automated_inconclusive_requirements": [
+        "M3-R3",
+        "M3-R5"
+      ]
+    },
+    {
+      "case_id": "M3-V04",
+      "manual_result": "FAIL",
+      "manual_bugs": [
+        "BUG-V04-01"
+      ],
+      "automated_scenario_verdict": "FAIL",
+      "agreement": "agree",
+      "manual_requirements_implicated": [
+        "M3-R4",
+        "M3-R8"
+      ],
+      "automated_fail_requirements": [
+        "M3-R4",
+        "M3-R8"
+      ],
+      "requirement_overlap": [
+        "M3-R4",
+        "M3-R8"
+      ],
+      "automated_inconclusive_requirements": []
+    },
+    {
+      "case_id": "M3-V05",
+      "manual_result": "FAIL",
+      "manual_bugs": [
+        "BUG-V05-01"
+      ],
+      "automated_scenario_verdict": "INCONCLUSIVE",
+      "agreement": "automation undecided",
+      "manual_requirements_implicated": [
+        "M3-R7"
+      ],
+      "automated_fail_requirements": [],
+      "requirement_overlap": [],
+      "automated_inconclusive_requirements": [
+        "M3-R3",
+        "M3-R4"
+      ]
+    },
+    {
+      "case_id": "M3-V06",
+      "manual_result": "PASS",
+      "manual_bugs": [],
+      "automated_scenario_verdict": "INCONCLUSIVE",
+      "agreement": "automation undecided",
+      "manual_requirements_implicated": [],
+      "automated_fail_requirements": [],
+      "requirement_overlap": [],
+      "automated_inconclusive_requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R5"
+      ]
+    },
+    {
+      "case_id": "M3-V07-4s",
+      "manual_result": "FAIL",
+      "manual_bugs": [
+        "BUG-V07-01"
+      ],
+      "automated_scenario_verdict": "INCONCLUSIVE",
+      "agreement": "automation undecided",
+      "manual_requirements_implicated": [
+        "M3-R3",
+        "M3-R4",
+        "M3-R8",
+        "M3-R9"
+      ],
+      "automated_fail_requirements": [],
+      "requirement_overlap": [],
+      "automated_inconclusive_requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R9"
+      ]
+    },
+    {
+      "case_id": "M3-V07-6s",
+      "manual_result": "FAIL",
+      "manual_bugs": [
+        "BUG-V07-02"
+      ],
+      "automated_scenario_verdict": "INCONCLUSIVE",
+      "agreement": "automation undecided",
+      "manual_requirements_implicated": [
+        "M3-R4",
+        "M3-R8",
+        "M3-R9"
+      ],
+      "automated_fail_requirements": [],
+      "requirement_overlap": [],
+      "automated_inconclusive_requirements": [
+        "M3-R1",
+        "M3-R2",
+        "M3-R3",
+        "M3-R9"
+      ]
+    }
+  ]
+}
