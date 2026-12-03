@@ -5,7 +5,9 @@ __pycache__/
 .env
 .firefly_profile/
 .firefly_chrome_debug/
-evidence/images/generated/
+evidence/images/generated/*
+!evidence/images/generated/childhood_to_adult/
+!evidence/images/generated/childhood_to_adult/**
 evidence/images/_extracted_tc/
 
 # Member 3 video oracle: local model caches and scratch runs
