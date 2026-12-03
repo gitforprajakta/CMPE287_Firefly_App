@@ -1,0 +1,60 @@
+test_case_id,run_label,executed_utc,verdict,reason,timestamps_s,evidence_dir
+M3-V01-M3-R1,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"median SFace 0.4801, 92% of 37 observations >= threshold",,evidence/video_runs/Video_Run_1/M3-V01
+M3-V01-M3-R2,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,anchor attributes intermittently recognised,,evidence/video_runs/Video_Run_1/M3-V01
+M3-V01-M3-R3,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"direction, end state and action order confirmed",,evidence/video_runs/Video_Run_1/M3-V01
+M3-V01-M3-R4,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"no cut, ghost/crossfade, teleport or duplicate detected on any frame",,evidence/video_runs/Video_Run_1/M3-V01
+M3-V01-M3-R6,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"stable lighting; scene sequence ['outdoor_campus', 'outdoor_campus', 'building_entrance'] consistent with prompt",,evidence/video_runs/Video_Run_1/M3-V01
+M3-V01-M3-R7,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,required objects persist: backpack,,evidence/video_runs/Video_Run_1/M3-V01
+M3-V01-M3-R8,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"no double-image, duplicated body or blend frames detected",,evidence/video_runs/Video_Run_1/M3-V01
+M3-V02-M3-R1,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,only 0 student-face observations (< 4),,evidence/video_runs/Video_Run_1/M3-V02
+M3-V02-M3-R2,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,CLIP did not recognise any anchor attribute in the reference crop,,evidence/video_runs/Video_Run_1/M3-V02
+M3-V02-M3-R3,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,X-CLIP could not confirm every expected action in order,,evidence/video_runs/Video_Run_1/M3-V02
+M3-V02-M3-R4,Video_Run_1,2026-12-03T03:47:29+00:00,FAIL,crossfade_ghost 6.291666666666667-6.416666666666667 s (area 0.8657),6.291666666666667;6.416666666666667,evidence/video_runs/Video_Run_1/M3-V02
+M3-V02-M3-R6,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"stable lighting; scene sequence ['building_entrance', 'hallway', 'classroom'] consistent with prompt",,evidence/video_runs/Video_Run_1/M3-V02
+M3-V02-M3-R8,Video_Run_1,2026-12-03T03:47:29+00:00,FAIL,severe double-image/ghosting: crossfade_ghost 6.291666666666667-6.416666666666667 s (area 0.8657),6.291666666666667,evidence/video_runs/Video_Run_1/M3-V02
+M3-V03-M3-R1,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"median SFace 0.5361, 100% of 86 observations >= threshold",,evidence/video_runs/Video_Run_1/M3-V03
+M3-V03-M3-R2,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"anchors stable across the clip: lavender_tshirt, long_dark_hair, white_sneakers",,evidence/video_runs/Video_Run_1/M3-V03
+M3-V03-M3-R3,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,X-CLIP could not confirm every expected action in order,,evidence/video_runs/Video_Run_1/M3-V03
+M3-V03-M3-R4,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"no cut, ghost/crossfade, teleport or duplicate detected on any frame",,evidence/video_runs/Video_Run_1/M3-V03
+M3-V03-M3-R5,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,"kinematics clean, but interaction 'a person waving hello to friends' not confirmed by X-CLIP",,evidence/video_runs/Video_Run_1/M3-V03
+M3-V03-M3-R6,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,stable lighting; scene sequence ['classroom'] consistent with prompt,,evidence/video_runs/Video_Run_1/M3-V03
+M3-V03-M3-R7,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,required objects persist: backpack,,evidence/video_runs/Video_Run_1/M3-V03
+M3-V03-M3-R8,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"no double-image, duplicated body or blend frames detected",,evidence/video_runs/Video_Run_1/M3-V03
+M3-V04-M3-R1,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"median SFace 0.5357, 95% of 99 observations >= threshold",,evidence/video_runs/Video_Run_1/M3-V04
+M3-V04-M3-R2,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"anchors stable across the clip: lavender_tshirt, long_dark_hair",,evidence/video_runs/Video_Run_1/M3-V04
+M3-V04-M3-R3,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"direction, end state and action order confirmed",,evidence/video_runs/Video_Run_1/M3-V04
+M3-V04-M3-R4,Video_Run_1,2026-12-03T03:47:29+00:00,FAIL,crossfade_ghost 5.0-5.125 s (area 0.5662); fine_ghost 4.958-5.208 s (area 0.3462),4.958;5.0;5.125;5.208,evidence/video_runs/Video_Run_1/M3-V04
+M3-V04-M3-R5,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,smooth kinematics; final interaction 'a group of students talking together' detected (peak 0.9313),6.0,evidence/video_runs/Video_Run_1/M3-V04
+M3-V04-M3-R6,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,stable lighting; scene sequence ['classroom'] consistent with prompt,,evidence/video_runs/Video_Run_1/M3-V04
+M3-V04-M3-R7,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,required objects persist: backpack,,evidence/video_runs/Video_Run_1/M3-V04
+M3-V04-M3-R8,Video_Run_1,2026-12-03T03:47:29+00:00,FAIL,severe double-image/ghosting: crossfade_ghost 5.0-5.125 s (area 0.5662); fine_ghost 4.958-5.208 s (area 0.3462),4.958;5.0,evidence/video_runs/Video_Run_1/M3-V04
+M3-V05-M3-R1,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"median SFace 0.6218, 96% of 76 observations >= threshold",,evidence/video_runs/Video_Run_1/M3-V05
+M3-V05-M3-R2,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"anchors stable across the clip: lavender_tshirt, dark_jeans, long_dark_hair, black_backpack",,evidence/video_runs/Video_Run_1/M3-V05
+M3-V05-M3-R3,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,X-CLIP could not confirm every expected action in order,,evidence/video_runs/Video_Run_1/M3-V05
+M3-V05-M3-R4,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,unexplained SSIM dip / optical-flow residual spike without a confirmed cause,,evidence/video_runs/Video_Run_1/M3-V05
+M3-V05-M3-R5,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,smooth kinematics; final interaction 'a student showing a notebook to a teacher' detected (peak 0.9594),5.0,evidence/video_runs/Video_Run_1/M3-V05
+M3-V05-M3-R6,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,stable lighting; scene sequence ['classroom'] consistent with prompt,,evidence/video_runs/Video_Run_1/M3-V05
+M3-V05-M3-R7,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"required objects persist: backpack, notebook",,evidence/video_runs/Video_Run_1/M3-V05
+M3-V05-M3-R8,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"no double-image, duplicated body or blend frames detected",,evidence/video_runs/Video_Run_1/M3-V05
+M3-V06-M3-R1,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,no student face found in the reference frame(s); SFace comparison impossible,,evidence/video_runs/Video_Run_1/M3-V06
+M3-V06-M3-R2,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,too few reliable anchors to confirm appearance (long_dark_hair); need >= 2 incl. clothing,,evidence/video_runs/Video_Run_1/M3-V06
+M3-V06-M3-R3,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,X-CLIP could not confirm every expected action in order,,evidence/video_runs/Video_Run_1/M3-V06
+M3-V06-M3-R4,Video_Run_1,2026-12-03T03:47:29+00:00,PASS (minor),local (< 15% of frame) blend-like frames only: crossfade_ghost 7.208333333333333-7.458333333333333 s (area 0.1307); crossfade_ghost 7.541666666666667-7.708333333333333 s (area 0.1239),7.208333333333333;7.458333333333333;7.541666666666667;7.708333333333333,evidence/video_runs/Video_Run_1/M3-V06
+M3-V06-M3-R5,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,"kinematics clean, but interaction 'a student giving a presentation to a class' not confirmed by X-CLIP",,evidence/video_runs/Video_Run_1/M3-V06
+M3-V06-M3-R6,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,stable lighting; scene sequence ['classroom'] consistent with prompt,,evidence/video_runs/Video_Run_1/M3-V06
+M3-V06-M3-R7,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,required objects persist: backpack,,evidence/video_runs/Video_Run_1/M3-V06
+M3-V06-M3-R8,Video_Run_1,2026-12-03T03:47:29+00:00,PASS (minor),only local (< 15% of frame) blend-like frames: crossfade_ghost 7.208333333333333-7.458333333333333 s (area 0.1307); crossfade_ghost 7.541666666666667-7.708333333333333 s (area 0.1239),7.208333333333333;7.541666666666667,evidence/video_runs/Video_Run_1/M3-V06
+M3-V07-4s-M3-R1,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,no student face found in the reference frame(s); SFace comparison impossible,,evidence/video_runs/Video_Run_1/M3-V07-4s
+M3-V07-4s-M3-R2,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,too few reliable anchors to confirm appearance (long_dark_hair); need >= 2 incl. clothing,,evidence/video_runs/Video_Run_1/M3-V07-4s
+M3-V07-4s-M3-R3,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,X-CLIP could not confirm every expected action in order,,evidence/video_runs/Video_Run_1/M3-V07-4s
+M3-V07-4s-M3-R4,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"no cut, ghost/crossfade, teleport or duplicate detected on any frame",,evidence/video_runs/Video_Run_1/M3-V07-4s
+M3-V07-4s-M3-R6,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,stable lighting; scene sequence ['classroom'] consistent with prompt,,evidence/video_runs/Video_Run_1/M3-V07-4s
+M3-V07-4s-M3-R8,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"no double-image, duplicated body or blend frames detected",,evidence/video_runs/Video_Run_1/M3-V07-4s
+M3-V07-4s-M3-R9,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,"duration robustness not confirmed: {'M3-R3': 'INCONCLUSIVE', 'M3-R4': 'PASS', 'M3-R8': 'PASS'}",,evidence/video_runs/Video_Run_1/M3-V07-4s
+M3-V07-6s-M3-R1,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,no student face found in the reference frame(s); SFace comparison impossible,,evidence/video_runs/Video_Run_1/M3-V07-6s
+M3-V07-6s-M3-R2,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,too few reliable anchors to confirm appearance (long_dark_hair); need >= 2 incl. clothing,,evidence/video_runs/Video_Run_1/M3-V07-6s
+M3-V07-6s-M3-R3,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,X-CLIP could not confirm every expected action in order,,evidence/video_runs/Video_Run_1/M3-V07-6s
+M3-V07-6s-M3-R4,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"no cut, ghost/crossfade, teleport or duplicate detected on any frame",,evidence/video_runs/Video_Run_1/M3-V07-6s
+M3-V07-6s-M3-R6,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,stable lighting; scene sequence ['classroom'] consistent with prompt,,evidence/video_runs/Video_Run_1/M3-V07-6s
+M3-V07-6s-M3-R8,Video_Run_1,2026-12-03T03:47:29+00:00,PASS,"no double-image, duplicated body or blend frames detected",,evidence/video_runs/Video_Run_1/M3-V07-6s
+M3-V07-6s-M3-R9,Video_Run_1,2026-12-03T03:47:29+00:00,INCONCLUSIVE,"duration robustness not confirmed: {'M3-R3': 'INCONCLUSIVE', 'M3-R4': 'PASS', 'M3-R8': 'PASS'}",,evidence/video_runs/Video_Run_1/M3-V07-6s

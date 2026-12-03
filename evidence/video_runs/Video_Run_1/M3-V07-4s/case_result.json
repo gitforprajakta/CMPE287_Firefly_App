@@ -1,0 +1,645 @@
+{
+  "case_id": "M3-V07-4s",
+  "scenario": "V7",
+  "title": "Duration stress: professor -> presentation at 4 s",
+  "context": "C11",
+  "inputs": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6"
+  ],
+  "requirements_applicable": [
+    "M3-R1",
+    "M3-R2",
+    "M3-R3",
+    "M3-R4",
+    "M3-R6",
+    "M3-R8",
+    "M3-R9"
+  ],
+  "prompt_file": "prompts/video_continuity/V07.txt",
+  "prompt_sha256": "73d0670708c727636c1576e52dec96e8f58fcd153aa028f2524a7aaae16c5ec4",
+  "video_file": "evidence/videos/member3/V7_4seconds.mp4",
+  "reference_frames": {
+    "first_frame": "V6_first_frame.png",
+    "last_frame": "V6_last_frame.png"
+  },
+  "complexity": {
+    "F1": 3,
+    "F2": 1,
+    "F3": 3,
+    "F4": 3,
+    "score": 10,
+    "level": "High"
+  },
+  "evidence_dir": "evidence/video_runs/Video_Run_1/M3-V07-4s",
+  "media": {
+    "sha256": "f832e9ac46e8108713a7af4a76947ba9e04ee5d6507ac377b6a1b49f02f9d7d4",
+    "size_bytes": 7466851,
+    "ffprobe": {
+      "available": true,
+      "ok": true,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "nb_frames": 96,
+      "duration_s": 4.0,
+      "bit_rate": 14933702,
+      "audio_streams": 0,
+      "pix_fmt": "yuv420p"
+    },
+    "ffmpeg_decode": {
+      "available": true,
+      "returncode": 0,
+      "error_lines": [],
+      "ok": true
+    },
+    "decoded_frames": 96
+  },
+  "metadata": {
+    "status": "PASS",
+    "checks": {
+      "codec_readable": {
+        "pass": true,
+        "measured": "h264"
+      },
+      "resolution_1080p": {
+        "pass": true,
+        "measured": "1920x1080",
+        "expected": "1920x1080"
+      },
+      "aspect_16_9": {
+        "pass": true,
+        "measured": 1.7778
+      },
+      "fps_24": {
+        "pass": true,
+        "measured": 24.0,
+        "expected": 24
+      },
+      "duration": {
+        "pass": true,
+        "measured": 4.0,
+        "expected": 4
+      },
+      "frame_count": {
+        "pass": true,
+        "container_frames": 96,
+        "decoded_frames": 96,
+        "expected": 96
+      },
+      "audio_disabled": {
+        "pass": true,
+        "measured_audio_streams": 0
+      },
+      "ffmpeg_full_decode": {
+        "pass": true,
+        "errors": []
+      }
+    }
+  },
+  "reference_adherence": {
+    "first_frame": {
+      "applicable": true,
+      "readable": true,
+      "ncc": 0.9979,
+      "reference_student_found": true,
+      "reference_face_found": false
+    },
+    "last_frame": {
+      "applicable": true,
+      "readable": true,
+      "ncc": 0.9509,
+      "reference_student_found": true,
+      "reference_face_found": false
+    }
+  },
+  "measurements": {
+    "identity": {
+      "reference_faces": 0,
+      "observations": 0,
+      "median_similarity": null,
+      "min_similarity": null,
+      "frac_at_or_above_threshold": null,
+      "threshold": 0.363,
+      "low_similarity_runs": []
+    },
+    "student_tracking": {
+      "present_frac": 1.0,
+      "lavender_median": 0.1644,
+      "track_ids": [
+        2
+      ],
+      "teleports": [],
+      "duplicate_student_runs": [],
+      "approach": {
+        "baseline_height_frac": 0.8125,
+        "max_growth": 1.002,
+        "min_growth": 0.9407,
+        "growth_runs": [],
+        "facing_toward_camera_frac": 0.0
+      }
+    },
+    "pose": {
+      "frames_with_pose": 48,
+      "shoulder_torso_ratio_median": 0.338,
+      "shoulder_torso_ratio_iqr": 0.3
+    },
+    "objects": {
+      "backpack_present_frac": 0.5938,
+      "book_present_frac": 0.0,
+      "events": [],
+      "fused_events": []
+    }
+  },
+  "temporal": {
+    "thresholds": {
+      "cut_hist_bhattacharyya": 0.2,
+      "cut_mean_abs_diff": 25.0,
+      "cut_relative_to_median": 6.0,
+      "ghost_offsets": [
+        4,
+        8,
+        12
+      ],
+      "ghost_mask_diff": 12.0,
+      "ghost_min_mask_frac": 0.03,
+      "ghost_min_base_diff": 15.0,
+      "ghost_max_blend_ratio": 0.25,
+      "ghost_pure_blend_ratio": 0.15,
+      "ghost_same_structure_ncc": 0.9,
+      "ghost_alpha_range": [
+        0.15,
+        0.85
+      ],
+      "ghost_max_contrast_ratio": 0.9,
+      "ghost_min_run_frames": 3,
+      "ghost_strong_area_frac": 0.15,
+      "freeze_mean_abs_diff": 0.25,
+      "freeze_min_run_frames": 12,
+      "flicker_l_jump": 10.0,
+      "lighting_global_drift": 25.0
+    },
+    "hard_cuts": [],
+    "crossfade_events": [],
+    "freeze_events": [],
+    "max_hist_distance": 0.1141,
+    "min_blend_ratio": 0.2927,
+    "ghost_frame_count": 0,
+    "lighting": {
+      "mean_L_first": 54.93,
+      "mean_L_last": 64.01,
+      "max_abs_drift_L": 9.12,
+      "max_consecutive_jump_L": 0.36,
+      "flicker_events": [],
+      "series_L": [
+        54.93,
+        55.37,
+        56.34,
+        57.5,
+        58.63,
+        58.52,
+        59.21,
+        60.01,
+        60.28,
+        59.43,
+        60.45,
+        62.13,
+        63.3,
+        63.48,
+        63.73,
+        63.91
+      ]
+    },
+    "optical_flow": {
+      "median_flow_px": 1.305,
+      "p95_flow_px": 3.181,
+      "median_unexplained_change": 2.339,
+      "max_unexplained_change": 5.439,
+      "max_unexplained_t_s": 1.542,
+      "series_flow": [
+        0.189,
+        0.55,
+        1.157,
+        1.923,
+        2.63,
+        3.121,
+        3.173,
+        2.376,
+        1.815,
+        1.441,
+        1.324,
+        1.211,
+        0.916,
+        0.745,
+        0.644,
+        0.432
+      ],
+      "series_unexplained": [
+        0.941,
+        2.09,
+        2.492,
+        3.748,
+        4.511,
+        4.918,
+        5.439,
+        5.251,
+        4.274,
+        3.411,
+        2.278,
+        2.318,
+        2.065,
+        1.745,
+        1.576,
+        1.351
+      ]
+    },
+    "ssim": {
+      "median": 0.8437,
+      "min": 0.6548,
+      "dips": [],
+      "series": [
+        1.0,
+        0.9412,
+        0.8639,
+        0.7451,
+        0.6938,
+        0.663,
+        0.6623,
+        0.7198,
+        0.7829,
+        0.8204,
+        0.8394,
+        0.8515,
+        0.8984,
+        0.9279,
+        0.9474,
+        0.9703
+      ]
+    },
+    "pyscenedetect": {
+      "content_detector_cuts_s": [],
+      "adaptive_detector_cuts_s": []
+    },
+    "unexplained_spike": false
+  },
+  "semantic": {
+    "attributes": {
+      "sampled_frames": 48,
+      "attributes": {
+        "lavender_tshirt": {
+          "reference_shows": null,
+          "view": "toward_camera",
+          "body_part_gate": null,
+          "eligible_samples": 0,
+          "anchor_samples": 0,
+          "anchor_recognition": null,
+          "reliable": false,
+          "frac_frames_showing": null,
+          "mean_positive_prob": null,
+          "absent_runs": []
+        },
+        "black_backpack": {
+          "reference_shows": true,
+          "view": "away_or_side",
+          "body_part_gate": null,
+          "eligible_samples": 48,
+          "frac_frames_showing": 0.75,
+          "mean_positive_prob": 0.6528,
+          "anchor_samples": 13,
+          "anchor_recognition": 0.5385,
+          "reliable": false,
+          "absent_runs": []
+        },
+        "dark_jeans": {
+          "reference_shows": true,
+          "view": null,
+          "body_part_gate": "legs_visible",
+          "eligible_samples": 15,
+          "frac_frames_showing": 0.2,
+          "mean_positive_prob": 0.204,
+          "anchor_samples": 9,
+          "anchor_recognition": 0.3333,
+          "reliable": false,
+          "absent_runs": [
+            {
+              "start_s": 2.5,
+              "end_s": 3.917,
+              "samples": 12
+            }
+          ]
+        },
+        "long_dark_hair": {
+          "reference_shows": true,
+          "view": null,
+          "body_part_gate": null,
+          "eligible_samples": 48,
+          "frac_frames_showing": 1.0,
+          "mean_positive_prob": 0.7066,
+          "anchor_samples": 13,
+          "anchor_recognition": 1.0,
+          "reliable": true,
+          "absent_runs": []
+        },
+        "white_sneakers": {
+          "reference_shows": null,
+          "view": null,
+          "body_part_gate": "feet_visible",
+          "eligible_samples": 0,
+          "anchor_samples": 0,
+          "anchor_recognition": null,
+          "reliable": false,
+          "frac_frames_showing": null,
+          "mean_positive_prob": null,
+          "absent_runs": []
+        },
+        "notebook_in_hand": {
+          "reference_shows": null,
+          "view": "toward_camera",
+          "body_part_gate": null,
+          "eligible_samples": 0,
+          "anchor_samples": 0,
+          "anchor_recognition": null,
+          "reliable": false,
+          "frac_frames_showing": null,
+          "mean_positive_prob": null,
+          "absent_runs": []
+        }
+      }
+    },
+    "scene": {
+      "segments": [
+        {
+          "label": "classroom",
+          "start_s": 0.0,
+          "end_s": 3.917
+        }
+      ],
+      "embedding_min_cosine": 0.9566,
+      "embedding_jumps": [],
+      "label_counts": {
+        "outdoor_campus": 0,
+        "building_entrance": 0,
+        "hallway": 0,
+        "classroom": 48
+      }
+    },
+    "action_order": {
+      "phrases": [
+        {
+          "phrase": "a student talking to a teacher",
+          "peak_prob": 0.9761,
+          "peak_t_s": 0.5,
+          "centroid_t_s": 1.826,
+          "top_windows": 7,
+          "detected": true
+        },
+        {
+          "phrase": "a person walking to the front of a classroom",
+          "peak_prob": 0.1571,
+          "peak_t_s": 2.0,
+          "centroid_t_s": null,
+          "top_windows": 0,
+          "detected": false
+        },
+        {
+          "phrase": "a student giving a presentation to a class",
+          "peak_prob": 0.2059,
+          "peak_t_s": 3.5,
+          "centroid_t_s": null,
+          "top_windows": 0,
+          "detected": false
+        }
+      ],
+      "all_detected": false,
+      "ordered": false,
+      "reversed_pairs": [],
+      "contrast_phrases": [],
+      "contrast_top_windows": {},
+      "window_centers_s": [
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5
+      ],
+      "window_probs": [
+        [
+          0.9761,
+          0.0108,
+          0.0131
+        ],
+        [
+          0.9549,
+          0.0273,
+          0.0178
+        ],
+        [
+          0.8485,
+          0.0746,
+          0.0768
+        ],
+        [
+          0.7322,
+          0.1571,
+          0.1108
+        ],
+        [
+          0.7098,
+          0.1528,
+          0.1374
+        ],
+        [
+          0.7789,
+          0.0901,
+          0.131
+        ],
+        [
+          0.7433,
+          0.0509,
+          0.2059
+        ]
+      ]
+    },
+    "seconds": 1.87
+  },
+  "dense_windows": [],
+  "requirements": {
+    "M3-R1": {
+      "verdict": "INCONCLUSIVE",
+      "reason": "no student face found in the reference frame(s); SFace comparison impossible",
+      "evidence": {
+        "reference_faces": 0,
+        "observations": 0,
+        "median_similarity": null,
+        "min_similarity": null,
+        "frac_at_or_above_threshold": null
+      },
+      "timestamps_s": [],
+      "rule": "SFace cosine of the student's near-frontal face (YuNet landmarks: nose within 35% of eye distance from the eye midpoint) vs. her reference face(s) on every frame where it is detected. FAIL: >= 3 consecutive observations below 0.20 or median < 0.363 (published SFace same-identity threshold). PASS: >= 4 observations, median >= 0.363, >= 70% of observations >= 0.363. Otherwise INCONCLUSIVE."
+    },
+    "M3-R2": {
+      "verdict": "INCONCLUSIVE",
+      "reason": "too few reliable anchors to confirm appearance (long_dark_hair); need >= 2 incl. clothing",
+      "evidence": {
+        "student_present_frac": 1.0,
+        "lavender_median": 0.1644,
+        "excluded_unreliable": {
+          "dark_jeans": 0.3333,
+          "black_backpack": 0.5385
+        },
+        "long_dark_hair": {
+          "view": null,
+          "eligible_samples": 48,
+          "frac_frames_showing": 1.0,
+          "mean_positive_prob": 0.7066,
+          "absent_runs": []
+        },
+        "attributes_scored": [
+          "long_dark_hair"
+        ]
+      },
+      "timestamps_s": [],
+      "rule": "CLIP contrastive attributes on the student crop (lavender T-shirt, dark jeans, long dark hair, white sneakers, black backpack), gated by viewpoint (pose + frontal face) and body-part visibility (MediaPipe), crops >= 150 px. An attribute is used only if CLIP recognises it in >= 80% of anchor samples (first/last 0.5 s, which match the reference image). FAIL: a usable attribute is confidently absent (margin >= 0.25) for >= 1 s. PASS needs >= 2 usable anchors incl. one clothing item. PASS: every attribute the reference shows is shown in >= 80% of samples. Attributes CLIP cannot see in the reference are excluded; if none remain -> INCONCLUSIVE."
+    },
+    "M3-R3": {
+      "verdict": "INCONCLUSIVE",
+      "reason": "X-CLIP could not confirm every expected action in order",
+      "evidence": {
+        "last_frame_ncc": 0.9509,
+        "action_order": {
+          "phrases": [
+            {
+              "phrase": "a student talking to a teacher",
+              "peak_prob": 0.9761,
+              "peak_t_s": 0.5,
+              "centroid_t_s": 1.826,
+              "top_windows": 7,
+              "detected": true
+            },
+            {
+              "phrase": "a person walking to the front of a classroom",
+              "peak_prob": 0.1571,
+              "peak_t_s": 2.0,
+              "centroid_t_s": null,
+              "top_windows": 0,
+              "detected": false
+            },
+            {
+              "phrase": "a student giving a presentation to a class",
+              "peak_prob": 0.2059,
+              "peak_t_s": 3.5,
+              "centroid_t_s": null,
+              "top_windows": 0,
+              "detected": false
+            }
+          ],
+          "ordered": false,
+          "all_detected": false,
+          "reversed_pairs": []
+        }
+      },
+      "timestamps_s": [],
+      "rule": "Direction + end state + action order. FAIL: student approaches the camera for >= 1 s while facing it (where the prompt requires moving away), or the last frame does not match the last reference frame (NCC < 0.50), or X-CLIP shows the expected actions in reverse order. PASS: direction/end-state checks pass AND every expected action is detected by X-CLIP in the expected order. Otherwise INCONCLUSIVE."
+    },
+    "M3-R4": {
+      "verdict": "PASS",
+      "reason": "no cut, ghost/crossfade, teleport or duplicate detected on any frame",
+      "evidence": {
+        "hard_cuts": [],
+        "pyscenedetect": {
+          "content_detector_cuts_s": [],
+          "adaptive_detector_cuts_s": []
+        },
+        "crossfade_or_ghost": [],
+        "teleports": [],
+        "duplicate_student_runs": [],
+        "ssim_min": 0.6548,
+        "ssim_dips": [],
+        "flow_unexplained_spike": false
+      },
+      "timestamps_s": [],
+      "rule": "FAIL: hard cut, PySceneDetect cut, severe crossfade/ghost run (>= 3 frames, or >= 2 frames in dense analysis, covering >= 15% of the frame), duplicate student run, or same-track position jump >= 15% of frame width. PASS (minor): only local (< 15% of frame) blend-like runs. INCONCLUSIVE: unexplained SSIM dip or flow-residual spike with no confirmed cause. PASS otherwise."
+    },
+    "M3-R6": {
+      "verdict": "PASS",
+      "reason": "stable lighting; scene sequence ['classroom'] consistent with prompt",
+      "evidence": {
+        "lighting": {
+          "max_abs_drift_L": 9.12,
+          "max_consecutive_jump_L": 0.36,
+          "flicker_events": []
+        },
+        "scene": {
+          "segments": [
+            {
+              "label": "classroom",
+              "start_s": 0.0,
+              "end_s": 3.917
+            }
+          ],
+          "embedding_min_cosine": 0.9566,
+          "embedding_jumps": [],
+          "label_counts": {
+            "outdoor_campus": 0,
+            "building_entrance": 0,
+            "hallway": 0,
+            "classroom": 48
+          }
+        }
+      },
+      "timestamps_s": [],
+      "rule": "Lab lightness flicker (>= 10 L between consecutive frames), global drift (> 25 L when no location change is requested), CLIP scene-label sequence vs. the locations the prompt allows. FAIL: flicker, drift, or a scene-order reversal confirmed by a CLIP embedding jump. INCONCLUSIVE: unexpected scene label without an embedding jump. PASS otherwise."
+    },
+    "M3-R8": {
+      "verdict": "PASS",
+      "reason": "no double-image, duplicated body or blend frames detected",
+      "evidence": {
+        "crossfade_or_ghost": [],
+        "duplicate_student_runs": [],
+        "student_present_frac": 1.0,
+        "pose": {
+          "frames_with_pose": 48,
+          "shoulder_torso_ratio_median": 0.338,
+          "shoulder_torso_ratio_iqr": 0.3
+        }
+      },
+      "timestamps_s": [],
+      "rule": "FAIL: severe crossfade/ghost (>= 15% of frame; whole-video or dense window) or duplicate lavender-shirt person run. PASS (minor): only local (< 15% of frame) blend-like runs. INCONCLUSIVE: student tracked in < 50% of frames. PASS otherwise."
+    },
+    "M3-R9": {
+      "verdict": "INCONCLUSIVE",
+      "reason": "duration robustness not confirmed: {'M3-R3': 'INCONCLUSIVE', 'M3-R4': 'PASS', 'M3-R8': 'PASS'}",
+      "evidence": {
+        "components": {
+          "M3-R3": "INCONCLUSIVE",
+          "M3-R4": "PASS",
+          "M3-R8": "PASS"
+        }
+      },
+      "timestamps_s": [],
+      "rule": "Duration variant (V7): PASS only if M3-R3, M3-R4 and M3-R8 all PASS at that duration; FAIL if any FAILs; else INCONCLUSIVE."
+    }
+  },
+  "scenario_verdict": "INCONCLUSIVE",
+  "defects": [],
+  "evidence_files": [
+    "evidence/video_runs/Video_Run_1/M3-V07-4s/case_result.json",
+    "evidence/video_runs/Video_Run_1/M3-V07-4s/frames.csv",
+    "evidence/video_runs/Video_Run_1/M3-V07-4s/timeline.jpg"
+  ],
+  "timings_s": {
+    "perception": 9.86,
+    "semantic": 1.87,
+    "dense_windows": 0.05,
+    "total": 11.94
+  },
+  "frames_processed": 96,
+  "dense_detail": []
+}

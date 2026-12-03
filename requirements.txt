@@ -5,3 +5,14 @@ playwright>=1.40
 # After pip install: python -m playwright install chromium
 # Browser mode (default): python -m firefly_client --browser --prompt-file prompts/childhood_happy.txt
 # API mode (optional): needs FIREFLY_SERVICES_CLIENT_ID/SECRET in .env
+
+# Member 3 – video temporal-continuity oracle (all models run locally; no external AI APIs)
+torch>=2.2
+transformers>=4.40
+ultralytics>=8.2
+lap>=0.5
+mediapipe>=0.10.14
+scenedetect>=0.6.4
+scikit-image>=0.22
+# System tools: ffmpeg + ffprobe on PATH (macOS: brew install ffmpeg)
+# Model weights: see MEMBER3_VIDEO_WORKFLOW.md (scripts/fetch_member3_models.py)
