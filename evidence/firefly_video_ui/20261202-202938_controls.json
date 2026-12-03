@@ -1,0 +1,36 @@
+{
+  "url": "https://firefly.adobe.com/generate/video",
+  "signed_in": true,
+  "controls": [
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Back",
+      "text": "",
+      "testid": "header-navbar-back-button",
+      "x": 64,
+      "y": 12
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Provide feedback",
+      "text": "",
+      "testid": null,
+      "x": 1070,
+      "y": 12
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "type": null,
+      "name": "App switcher",
+      "text": "",
+      "testid": null,
+      "x": 1120,
+      "y": 12
+    }
+  ]
+}

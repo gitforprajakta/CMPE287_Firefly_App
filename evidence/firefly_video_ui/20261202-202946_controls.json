@@ -1,0 +1,416 @@
+{
+  "url": "https://firefly.adobe.com/generate/video",
+  "signed_in": true,
+  "controls": [
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Back",
+      "text": "",
+      "testid": "header-navbar-back-button",
+      "x": 64,
+      "y": 12
+    },
+    {
+      "tag": "sp-tab",
+      "role": "tab",
+      "type": null,
+      "name": "Gallery",
+      "text": "gallery",
+      "testid": null,
+      "x": 469,
+      "y": 8
+    },
+    {
+      "tag": "sp-tab",
+      "role": "tab",
+      "type": null,
+      "name": "Generate",
+      "text": "generate",
+      "testid": null,
+      "x": 534,
+      "y": 8
+    },
+    {
+      "tag": "sp-tab",
+      "role": "tab",
+      "type": null,
+      "name": "Edit",
+      "text": "edit",
+      "testid": null,
+      "x": 586,
+      "y": 8
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Download",
+      "text": "Download",
+      "testid": "generate-video-download-button",
+      "x": 943,
+      "y": 12
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Provide feedback",
+      "text": "",
+      "testid": null,
+      "x": 1070,
+      "y": 12
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "type": null,
+      "name": "App switcher",
+      "text": "",
+      "testid": null,
+      "x": 1120,
+      "y": 12
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "type": null,
+      "name": "[signed-in user] Account",
+      "text": "",
+      "testid": null,
+      "x": 1160,
+      "y": 16
+    },
+    {
+      "tag": "summary",
+      "role": "button",
+      "type": null,
+      "name": "",
+      "text": "",
+      "testid": null,
+      "x": 32,
+      "y": 92
+    },
+    {
+      "tag": "sp-picker",
+      "role": "combobox",
+      "type": null,
+      "name": "",
+      "text": "",
+      "testid": "firefly-picker-model",
+      "x": 144,
+      "y": 120
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "type": null,
+      "name": "",
+      "text": "",
+      "testid": null,
+      "x": 144,
+      "y": 120
+    },
+    {
+      "tag": "sp-picker",
+      "role": "combobox",
+      "type": null,
+      "name": "",
+      "text": "720",
+      "testid": "firefly-picker-resolution",
+      "x": 144,
+      "y": 152
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "type": null,
+      "name": "",
+      "text": "720p\nResolution",
+      "testid": null,
+      "x": 144,
+      "y": 152
+    },
+    {
+      "tag": "sp-picker",
+      "role": "combobox",
+      "type": null,
+      "name": "",
+      "text": "{\"height\":720,\"width\":1280}",
+      "testid": "firefly-picker-aspect-ratio",
+      "x": 144,
+      "y": 184
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "type": null,
+      "name": "",
+      "text": "Widescreen (16:9)\nAspect ratio",
+      "testid": null,
+      "x": 144,
+      "y": 184
+    },
+    {
+      "tag": "sp-picker",
+      "role": "combobox",
+      "type": null,
+      "name": "",
+      "text": "24",
+      "testid": "firefly-picker-fps",
+      "x": 144,
+      "y": 216
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "type": null,
+      "name": "",
+      "text": "24 FPS\nFrames per second",
+      "testid": null,
+      "x": 144,
+      "y": 216
+    },
+    {
+      "tag": "sp-picker",
+      "role": "combobox",
+      "type": null,
+      "name": "",
+      "text": "",
+      "testid": "firefly-picker-duration",
+      "x": 144,
+      "y": 248
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "type": null,
+      "name": "",
+      "text": "",
+      "testid": null,
+      "x": 144,
+      "y": 248
+    },
+    {
+      "tag": "input",
+      "role": "switch",
+      "type": "checkbox",
+      "name": "",
+      "text": "on",
+      "testid": null,
+      "x": 295,
+      "y": 280
+    },
+    {
+      "tag": "summary",
+      "role": "button",
+      "type": null,
+      "name": "",
+      "text": "",
+      "testid": null,
+      "x": 32,
+      "y": 346
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "radio",
+      "type": null,
+      "name": "",
+      "text": "Frames",
+      "testid": null,
+      "x": 34,
+      "y": 425
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "radio",
+      "type": null,
+      "name": "",
+      "text": "Images",
+      "testid": null,
+      "x": 176,
+      "y": 425
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "type": null,
+      "name": "Upload a file",
+      "text": "",
+      "testid": "placeholder-upload-button",
+      "x": 32,
+      "y": 463
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "type": null,
+      "name": "Upload a file",
+      "text": "",
+      "testid": "placeholder-upload-button",
+      "x": 166,
+      "y": 463
+    },
+    {
+      "tag": "summary",
+      "role": "button",
+      "type": null,
+      "name": "",
+      "text": "",
+      "testid": null,
+      "x": 32,
+      "y": 565
+    },
+    {
+      "tag": "input",
+      "role": null,
+      "type": "text",
+      "name": "Seed",
+      "text": "",
+      "testid": null,
+      "x": 144,
+      "y": 593
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "",
+      "text": "Clear all",
+      "testid": null,
+      "x": 32,
+      "y": 809
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "type": null,
+      "name": "Toggle video playback",
+      "text": "",
+      "testid": null,
+      "x": 353,
+      "y": 158
+    },
+    {
+      "tag": "div",
+      "role": "slider",
+      "type": null,
+      "name": "Video progress",
+      "text": "",
+      "testid": "firefly-media-timeline-progress-bar",
+      "x": 353,
+      "y": 570
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Play",
+      "text": "",
+      "testid": "firefly-media-timeline-playback-button",
+      "x": 369,
+      "y": 587
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Mute",
+      "text": "",
+      "testid": "firefly-media-timeline-volume-button",
+      "x": 409,
+      "y": 587
+    },
+    {
+      "tag": "input",
+      "role": null,
+      "type": "range",
+      "name": "",
+      "text": "100",
+      "testid": null,
+      "x": 439,
+      "y": 594
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Toggle Fullscreen",
+      "text": "",
+      "testid": "firefly-media-timeline-fullscreen-button",
+      "x": 1136,
+      "y": 587
+    },
+    {
+      "tag": "textarea",
+      "role": null,
+      "type": null,
+      "name": "Prompt",
+      "text": "",
+      "testid": null,
+      "x": 365,
+      "y": 773
+    },
+    {
+      "tag": "sp-button",
+      "role": "button",
+      "type": null,
+      "name": "Generate",
+      "text": "Generate",
+      "testid": "video-generation-generate-button",
+      "x": 1062,
+      "y": 809
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "History",
+      "text": "Generation history",
+      "testid": "generate-video-history-button",
+      "x": 904,
+      "y": 809
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Enhance prompt",
+      "text": "Enhance prompt",
+      "testid": "generate-video-enhance-prompt-button",
+      "x": 944,
+      "y": 809
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Generation cost",
+      "text": "400",
+      "testid": "generation-cost-indicator-v2-button",
+      "x": 984,
+      "y": 809
+    },
+    {
+      "tag": "sp-button",
+      "role": "button",
+      "type": null,
+      "name": "",
+      "text": "Dismiss",
+      "testid": null,
+      "x": 551,
+      "y": 342
+    },
+    {
+      "tag": "sp-button",
+      "role": "button",
+      "type": null,
+      "name": "",
+      "text": "Try it",
+      "testid": null,
+      "x": 644,
+      "y": 342
+    }
+  ]
+}

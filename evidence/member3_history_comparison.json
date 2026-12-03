@@ -1,6 +1,6 @@
 {
-  "report": "evidence/Video_Run_1.json",
-  "run_label": "Video_Run_1",
+  "report": "evidence/Demo_Run.json",
+  "run_label": "Demo_Run",
   "note": "Computed after the automated run finished; historical results were not evaluator inputs.",
   "scenario_agreement": "2/8",
   "disagreements": [],

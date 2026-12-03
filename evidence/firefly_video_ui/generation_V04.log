@@ -1,0 +1,53 @@
+Running: /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/.venv/bin/python -m firefly_client.video_browser --cdp http://127.0.0.1:9222 --prompt-file /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/prompts/video_continuity/V04.txt --first-frame /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/evidence/videos/member3/reference_frames/V4_first_frame.png --duration 8 --stem V4_video --out-dir /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/evidence/videos/member3/generated --last-frame /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/evidence/videos/member3/reference_frames/V4_last_frame.png --allow-credits
+Attaching to Chrome via CDP: http://127.0.0.1:9222
+Attached to your open Chrome window.
+Signed in to Firefly.
+Configuring V4_video on https://firefly.adobe.com/generate/video
+  form cleared (Clear all)
+  screenshot evidence/firefly_video_ui/20261202-203501_step1_cleared.png
+  model: ugs:video:veo@3.1-generate (value ugs:video:veo@3.1-generate)
+  resolution: 1080 (value 1080)
+  aspect: Widescreen \(16:9\) (value {"height":1080,"width":1920})
+  duration: 8 (value 8)
+  frames per second: 24 FPS (fixed by Firefly)
+  audio: off
+  screenshot evidence/firefly_video_ui/20261202-203510_step2_settings.png
+  uploaded first frame V4_first_frame.png
+  uploaded last frame V4_last_frame.png
+  screenshot evidence/firefly_video_ui/20261202-203521_step3_frames.png
+  prompt pasted verbatim (1171 chars)
+  generation cost shown by Firefly: 400
+  screenshot evidence/firefly_video_ui/20261202-203523_V4_video_form.png
+Clicked Generate. Waiting for the video (can take several minutes)…
+  screenshot evidence/firefly_video_ui/20261202-203523_V4_video_generating_01.png
+  screenshot evidence/firefly_video_ui/20261202-203539_V4_video_generating_02.png
+  screenshot evidence/firefly_video_ui/20261202-203554_V4_video_generating_03.png
+  screenshot evidence/firefly_video_ui/20261202-203609_V4_video_generating_04.png
+  screenshot evidence/firefly_video_ui/20261202-203625_V4_video_generating_05.png
+  screenshot evidence/firefly_video_ui/20261202-203641_V4_video_generating_06.png
+  screenshot evidence/firefly_video_ui/20261202-203656_V4_video_generating_07.png
+  screenshot evidence/firefly_video_ui/20261202-203712_V4_video_generating_08.png
+  screenshot evidence/firefly_video_ui/20261202-203728_V4_video_generating_09.png
+  screenshot evidence/firefly_video_ui/20261202-203743_V4_video_generating_10.png
+  screenshot evidence/firefly_video_ui/20261202-203758_V4_video_generating_11.png
+  screenshot evidence/firefly_video_ui/20261202-203813_V4_video_generating_12.png
+  screenshot evidence/firefly_video_ui/20261202-203828_V4_video_generating_13.png
+  screenshot evidence/firefly_video_ui/20261202-203844_V4_video_generating_14.png
+  screenshot evidence/firefly_video_ui/20261202-203859_V4_video_generating_15.png
+  screenshot evidence/firefly_video_ui/20261202-203914_V4_video_generating_16.png
+  screenshot evidence/firefly_video_ui/20261202-203929_V4_video_generating_17.png
+  screenshot evidence/firefly_video_ui/20261202-203944_V4_video_generating_18.png
+  screenshot evidence/firefly_video_ui/20261202-203959_V4_video_generating_19.png
+  screenshot evidence/firefly_video_ui/20261202-204015_V4_video_generating_20.png
+  screenshot evidence/firefly_video_ui/20261202-204030_V4_video_generating_21.png
+  screenshot evidence/firefly_video_ui/20261202-204045_V4_video_generating_22.png
+  screenshot evidence/firefly_video_ui/20261202-204100_V4_video_generating_23.png
+  screenshot evidence/firefly_video_ui/20261202-204115_V4_video_generating_24.png
+  screenshot evidence/firefly_video_ui/20261202-204130_V4_video_generating_25.png
+  screenshot evidence/firefly_video_ui/20261202-204146_V4_video_generating_26.png
+  screenshot evidence/firefly_video_ui/20261202-204201_V4_video_generating_27.png
+  screenshot evidence/firefly_video_ui/20261202-204216_V4_video_generating_28.png
+  screenshot evidence/firefly_video_ui/20261202-204231_V4_video_generating_29.png
+  screenshot evidence/firefly_video_ui/20261202-204246_V4_video_generating_30.png
+  screenshot evidence/firefly_video_ui/20261202-204301_V4_video_generating_31.png
+  screenshot evidence/firefly_video_ui/20261202-204316_V4_video_generating_32.png

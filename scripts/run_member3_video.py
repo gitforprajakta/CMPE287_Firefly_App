@@ -12,9 +12,9 @@ reports          rebuild coverage / bug / cost CSVs from existing run reports.
 compare-history  POST-HOC: compare a finished automated run with the manual results
                  in evidence/member3_historical_results.json.  The evaluator never
                  reads that file.
-generate         LIVE Firefly generation through the user's logged-in Chrome (CDP).
-                 Consumes Adobe generative credits, so it refuses to run without
-                 --allow-credits.  See firefly_client/video_browser.py.
+generate         Firefly generation through the user's logged-in Chrome (CDP), via
+                 scripts/run_member3_video_generation.py.  Without --allow-credits every
+                 form is filled but Generate is not clicked (no credits).
 
 Examples
 --------
@@ -22,7 +22,7 @@ Examples
   python scripts/run_member3_video.py validate --case M3-V02 --run-label adhoc_v02
   python scripts/run_member3_video.py repeat
   python scripts/run_member3_video.py compare-history --report evidence/Video_Run_1.json
-  python scripts/run_member3_video.py generate --case M3-V01 --allow-credits
+  python scripts/run_member3_video.py generate --start V01 --stop V01 --allow-credits
 """
 
 from __future__ import annotations
@@ -55,7 +55,8 @@ def _load(path: Path) -> dict:
 
 def cmd_validate(args) -> dict:
     from video_checks.pipeline import run_suite
-    report = run_suite(run_label=args.run_label, case_ids=args.case or None, write_latest=not args.no_latest)
+    report = run_suite(run_label=args.run_label, case_ids=args.case or None, write_latest=not args.no_latest,
+                       video_dir=args.video_dir)
     s = report["summary"]
     print(json.dumps(s, indent=2))
     print(f"wall time: {report['run']['wall_seconds']} s")
@@ -126,7 +127,9 @@ def cmd_repeat(args) -> None:
 def cmd_compare(args) -> None:
     a, b = _load(args.run_1), _load(args.run_2)
     rep = compare_runs(a, b)
-    (EVIDENCE / "repeatability_report.json").write_text(json.dumps(rep, indent=2))
+    out = args.out or EVIDENCE / "repeatability_report.json"
+    out.write_text(json.dumps(rep, indent=2))
+    print(f"-> {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
     print(json.dumps({k: rep[k] for k in ("scenario_verdict_agreement", "requirement_verdict_agreement", "fully_repeatable")}, indent=2))
 
 
@@ -225,17 +228,18 @@ def cmd_compare_history(args) -> None:
 # ----------------------------------------------------------------------------- live generation
 
 def cmd_generate(args) -> None:
-    if not args.allow_credits:
-        sys.exit("Refusing to generate: live Firefly generation consumes Adobe credits. "
-                 "Re-run with --allow-credits once the account owner has approved it.")
-    cmd = [sys.executable, "-m", "firefly_client.video_browser", "--cdp", args.cdp, "--allow-credits"]
-    for c in args.case or []:
-        cmd += ["--case", c]
+    """Delegate to the Member-2-style generation runner."""
+    cmd = [sys.executable, str(ROOT / "scripts" / "run_member3_video_generation.py"), "--cdp", args.cdp,
+           "--start", args.start, "--stop", args.stop]
+    if args.allow_credits:
+        cmd.append("--allow-credits")
     print(" ".join(cmd))
-    subprocess.run(cmd, check=True, cwd=ROOT)
-    if args.validate_after:
+    rc = subprocess.run(cmd, cwd=ROOT).returncode
+    if rc == 0 and args.allow_credits and args.validate_after:
         from video_checks.pipeline import run_suite
-        run_suite(run_label=args.run_label or "generated_validation", case_ids=args.case or None)
+        run_suite(run_label=args.run_label or "generated_validation", write_latest=False,
+                  video_dir="evidence/videos/member3/generated")
+    sys.exit(rc)
 
 
 # ----------------------------------------------------------------------------- CLI
@@ -248,6 +252,7 @@ def main(argv=None) -> None:
     v.add_argument("--case", action="append", help="case id, e.g. M3-V02 (repeatable)")
     v.add_argument("--run-label", help="also write evidence/<label>.json/.csv")
     v.add_argument("--no-latest", action="store_true", help="do not overwrite evidence/video_validation_report.*")
+    v.add_argument("--video-dir", help="folder with the MP4s (default from the manifest: evidence/videos/member3)")
 
     r = sub.add_parser("repeat", help="two full runs + repeatability comparison")
     r.add_argument("--labels", help="comma-separated run labels (default Video_Run_1,Video_Run_2)")
@@ -255,6 +260,7 @@ def main(argv=None) -> None:
     c = sub.add_parser("compare", help="compare two existing run reports")
     c.add_argument("run_1", type=Path)
     c.add_argument("run_2", type=Path)
+    c.add_argument("--out", type=Path, help="output file (default evidence/repeatability_report.json)")
 
     rp = sub.add_parser("reports", help="rebuild coverage/bug/cost CSVs from run reports")
     rp.add_argument("reports", type=Path, nargs="+")
@@ -263,7 +269,8 @@ def main(argv=None) -> None:
     h.add_argument("--report", type=Path, default=EVIDENCE / "Video_Run_1.json")
 
     g = sub.add_parser("generate", help="LIVE Firefly generation (consumes credits)")
-    g.add_argument("--case", action="append")
+    g.add_argument("--start", default="V01")
+    g.add_argument("--stop", default="V07")
     g.add_argument("--cdp", default="http://127.0.0.1:9222")
     g.add_argument("--allow-credits", action="store_true")
     g.add_argument("--validate-after", action="store_true")

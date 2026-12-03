@@ -1,0 +1,9 @@
+run_label,started_utc,case_id,scenario,context,requirement,output_class,verdict,reason,timestamps_s,scenario_verdict,metadata_status,video_sha256,case_seconds
+generated_V06,2026-12-03T04:48:12+00:00,M3-V06,V6,C10,M3-R1,O1,INCONCLUSIVE,no student face found in the reference frame(s); SFace comparison impossible,,INCONCLUSIVE,PASS,899d30ba572f5023683b24225970adf25cd8f2c2dfebac55735990f10eb082ea,24.38
+generated_V06,2026-12-03T04:48:12+00:00,M3-V06,V6,C10,M3-R2,O1,INCONCLUSIVE,anchor attributes intermittently recognised,,INCONCLUSIVE,PASS,899d30ba572f5023683b24225970adf25cd8f2c2dfebac55735990f10eb082ea,24.38
+generated_V06,2026-12-03T04:48:12+00:00,M3-V06,V6,C10,M3-R3,O2,INCONCLUSIVE,X-CLIP could not confirm every expected action in order,,INCONCLUSIVE,PASS,899d30ba572f5023683b24225970adf25cd8f2c2dfebac55735990f10eb082ea,24.38
+generated_V06,2026-12-03T04:48:12+00:00,M3-V06,V6,C10,M3-R4,O3,PASS,"no cut, ghost/crossfade, teleport or duplicate detected on any frame",,INCONCLUSIVE,PASS,899d30ba572f5023683b24225970adf25cd8f2c2dfebac55735990f10eb082ea,24.38
+generated_V06,2026-12-03T04:48:12+00:00,M3-V06,V6,C10,M3-R5,O4,INCONCLUSIVE,"kinematics clean, but interaction 'a student giving a presentation to a class' not confirmed by X-CLIP",,INCONCLUSIVE,PASS,899d30ba572f5023683b24225970adf25cd8f2c2dfebac55735990f10eb082ea,24.38
+generated_V06,2026-12-03T04:48:12+00:00,M3-V06,V6,C10,M3-R6,O4,PASS,stable lighting; scene sequence ['classroom'] consistent with prompt,,INCONCLUSIVE,PASS,899d30ba572f5023683b24225970adf25cd8f2c2dfebac55735990f10eb082ea,24.38
+generated_V06,2026-12-03T04:48:12+00:00,M3-V06,V6,C10,M3-R7,O5,PASS,required objects persist: backpack,,INCONCLUSIVE,PASS,899d30ba572f5023683b24225970adf25cd8f2c2dfebac55735990f10eb082ea,24.38
+generated_V06,2026-12-03T04:48:12+00:00,M3-V06,V6,C10,M3-R8,O6,PASS,"no double-image, duplicated body or blend frames detected",,INCONCLUSIVE,PASS,899d30ba572f5023683b24225970adf25cd8f2c2dfebac55735990f10eb082ea,24.38

@@ -1,0 +1,139 @@
+===== Video_Run_1 =====
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb36440540, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb3662c2a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[Video_Run_1] M3-V01 (V1_video.mp4) ...
+W0000 00:00:1796269654.464241  577625 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+[Video_Run_1] M3-V01 -> INCONCLUSIVE (M3-R1:PASS, M3-R2:INCONCLUSIVE, M3-R3:PASS, M3-R4:PASS, M3-R6:PASS, M3-R7:PASS, M3-R8:PASS) in 23.75 s
+[Video_Run_1] M3-V02 (V2_video.mp4) ...
+[Video_Run_1] M3-V02 -> FAIL (M3-R1:INCONCLUSIVE, M3-R2:INCONCLUSIVE, M3-R3:INCONCLUSIVE, M3-R4:FAIL, M3-R6:PASS, M3-R8:FAIL) in 12.46 s
+[Video_Run_1] M3-V03 (V3_video.mp4) ...
+[Video_Run_1] M3-V03 -> INCONCLUSIVE (M3-R1:PASS, M3-R2:PASS, M3-R3:INCONCLUSIVE, M3-R4:PASS, M3-R5:INCONCLUSIVE, M3-R6:PASS, M3-R7:PASS, M3-R8:PASS) in 23.63 s
+[Video_Run_1] M3-V04 (V4_video.mp4) ...
+[Video_Run_1] M3-V04 -> FAIL (M3-R1:PASS, M3-R2:PASS, M3-R3:PASS, M3-R4:FAIL, M3-R5:PASS, M3-R6:PASS, M3-R7:PASS, M3-R8:FAIL) in 24.53 s
+[Video_Run_1] M3-V05 (V5_video.mp4) ...
+[Video_Run_1] M3-V05 -> INCONCLUSIVE (M3-R1:PASS, M3-R2:PASS, M3-R3:INCONCLUSIVE, M3-R4:INCONCLUSIVE, M3-R5:PASS, M3-R6:PASS, M3-R7:PASS, M3-R8:PASS) in 24.09 s
+[Video_Run_1] M3-V06 (V6_video.mp4) ...
+[Video_Run_1] M3-V06 -> INCONCLUSIVE (M3-R1:INCONCLUSIVE, M3-R2:INCONCLUSIVE, M3-R3:INCONCLUSIVE, M3-R4:PASS (minor), M3-R5:INCONCLUSIVE, M3-R6:PASS, M3-R7:PASS, M3-R8:PASS (minor)) in 23.07 s
+[Video_Run_1] M3-V07-4s (V7_4seconds.mp4) ...
+[Video_Run_1] M3-V07-4s -> INCONCLUSIVE (M3-R1:INCONCLUSIVE, M3-R2:INCONCLUSIVE, M3-R3:INCONCLUSIVE, M3-R4:PASS, M3-R6:PASS, M3-R8:PASS, M3-R9:INCONCLUSIVE) in 11.94 s
+[Video_Run_1] M3-V07-6s (V7_6seconds.mp4) ...
+[Video_Run_1] M3-V07-6s -> INCONCLUSIVE (M3-R1:INCONCLUSIVE, M3-R2:INCONCLUSIVE, M3-R3:INCONCLUSIVE, M3-R4:PASS, M3-R6:PASS, M3-R8:PASS, M3-R9:INCONCLUSIVE) in 68.25 s
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb36440540, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb3662c2a0, name=CpuAccelerator
+===== Video_Run_2 =====
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb2f78da40, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:402] Sparsity tensors may not yet be fully supported.
+INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xb2f78f720, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1022] Flatbuffer model initialized directly from incoming litert model.
+[Video_Run_2] M3-V01 (V1_video.mp4) ...
+[Video_Run_2] M3-V01 -> INCONCLUSIVE (M3-R1:PASS, M3-R2:INCONCLUSIVE, M3-R3:PASS, M3-R4:PASS, M3-R6:PASS, M3-R7:PASS, M3-R8:PASS) in 23.69 s
+[Video_Run_2] M3-V02 (V2_video.mp4) ...
+[Video_Run_2] M3-V02 -> FAIL (M3-R1:INCONCLUSIVE, M3-R2:INCONCLUSIVE, M3-R3:INCONCLUSIVE, M3-R4:FAIL, M3-R6:PASS, M3-R8:FAIL) in 12.45 s
+[Video_Run_2] M3-V03 (V3_video.mp4) ...
+[Video_Run_2] M3-V03 -> INCONCLUSIVE (M3-R1:PASS, M3-R2:PASS, M3-R3:INCONCLUSIVE, M3-R4:PASS, M3-R5:INCONCLUSIVE, M3-R6:PASS, M3-R7:PASS, M3-R8:PASS) in 23.75 s
+[Video_Run_2] M3-V04 (V4_video.mp4) ...
+[Video_Run_2] M3-V04 -> FAIL (M3-R1:PASS, M3-R2:PASS, M3-R3:PASS, M3-R4:FAIL, M3-R5:PASS, M3-R6:PASS, M3-R7:PASS, M3-R8:FAIL) in 24.36 s
+[Video_Run_2] M3-V05 (V5_video.mp4) ...
+[Video_Run_2] M3-V05 -> INCONCLUSIVE (M3-R1:PASS, M3-R2:PASS, M3-R3:INCONCLUSIVE, M3-R4:INCONCLUSIVE, M3-R5:PASS, M3-R6:PASS, M3-R7:PASS, M3-R8:PASS) in 23.88 s
+[Video_Run_2] M3-V06 (V6_video.mp4) ...
+[Video_Run_2] M3-V06 -> INCONCLUSIVE (M3-R1:INCONCLUSIVE, M3-R2:INCONCLUSIVE, M3-R3:INCONCLUSIVE, M3-R4:PASS (minor), M3-R5:INCONCLUSIVE, M3-R6:PASS, M3-R7:PASS, M3-R8:PASS (minor)) in 22.93 s
+[Video_Run_2] M3-V07-4s (V7_4seconds.mp4) ...
+[Video_Run_2] M3-V07-4s -> INCONCLUSIVE (M3-R1:INCONCLUSIVE, M3-R2:INCONCLUSIVE, M3-R3:INCONCLUSIVE, M3-R4:PASS, M3-R6:PASS, M3-R8:PASS, M3-R9:INCONCLUSIVE) in 11.86 s
+[Video_Run_2] M3-V07-6s (V7_6seconds.mp4) ...
+[Video_Run_2] M3-V07-6s -> INCONCLUSIVE (M3-R1:INCONCLUSIVE, M3-R2:INCONCLUSIVE, M3-R3:INCONCLUSIVE, M3-R4:PASS, M3-R6:PASS, M3-R8:PASS, M3-R9:INCONCLUSIVE) in 17.81 s
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb2f78da40, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xb2f78f720, name=CpuAccelerator
+{
+  "scenario_verdict_agreement": "8/8",
+  "requirement_verdict_agreement": "59/59",
+  "fully_repeatable": true
+}
+wrote member3_coverage_report.csv, member3_bug_report.csv, member3_automation_cost.csv
