@@ -16,6 +16,8 @@ There is no manual review step and no manual-review CSV, and no external generat
 | `evidence/videos/member3/*.mp4` | The 8 generated MP4s under test (V7 8 s = V6 output) |
 | `evidence/videos/member3/reference_frames/` | First/last keyframes uploaded to Firefly |
 | `firefly_client/video_browser.py` | Playwright-over-CDP Generate Video client (inspect / dry-run / live) |
+| `scripts/run_member3_video_generation.py` | Runs V1–V7 through Firefly with the execution-log start/end frames |
+| `scripts/demo_member3_live.sh` | Live end-to-end demo script (used for the demo recording) |
 | `scripts/start_chrome_for_firefly_video.sh` | Chrome on port 9222 opened at Generate Video (you sign in) |
 | `video_checks/video_oracle.py` | FFprobe/FFmpeg metadata, full decode, YOLOv8 + ByteTrack, YuNet/SFace, MediaPipe Pose, PySceneDetect, SSIM |
 | `video_checks/temporal_continuity.py` | Cuts, crossfade/ghost blend fit, freezes, lighting, Farneback flow, dense window analysis |
@@ -70,23 +72,35 @@ Evidence per run and case is written to `evidence/video_runs/<run>/<case>/` befo
 ## 4. Live generation in Firefly (needs your approval for credits)
 
 ```bash
-./scripts/start_chrome_for_firefly_video.sh                         # sign in yourself in that window
-python -m firefly_client.video_browser --inspect                    # screenshot + control dump, no input
-python -m firefly_client.video_browser --case M3-V01 --dry-run      # fills the form, stops before Generate
-python scripts/run_member3_video.py generate --case M3-V01 --allow-credits --validate-after   # CONSUMES CREDITS
+./scripts/start_chrome_for_firefly_video.sh                                   # Chrome on port 9222; sign in yourself
+python scripts/run_member3_video_generation.py --login-only                    # waits until you are signed in (never clicks)
+python -m firefly_client.video_browser --inspect                              # screenshot + shadow-DOM control dump
+python scripts/run_member3_video_generation.py --start V06 --stop V06         # dry run: form filled, Generate NOT clicked
+python scripts/run_member3_video_generation.py --start V06 --stop V06 --allow-credits   # CONSUMES CREDITS (~400 per 8 s video)
+python scripts/run_member3_video.py validate --case M3-V06 --video-dir evidence/videos/member3/generated --run-label generated_V06
 ```
 
-Generation steps:
-1. Select the model.
-2. Upload the first frame and, where used, the last frame.
-3. Paste the prompt from the file. Generation stops if Firefly does not accept it verbatim.
-4. Set duration, 1080p, 16:9, 24 fps and audio off.
-5. Screenshot the form, click Generate, and capture the MP4.
-6. Validate the MP4 with ffprobe and record it in `evidence/videos/member3/generated/generation_manifest.json`.
+Steps the client performs (`firefly_client/video_browser.py`, Playwright attached over CDP like Member 2's client):
+1. Click "Clear all" to reset the form.
+2. Select Veo 3.1, 1080p, Widescreen 16:9, and the duration. Each value is read back after it is selected. FPS is fixed at 24 by Firefly and is only checked. Audio is turned off.
+3. Upload the start frame and, for V2–V6, the end frame named in the execution log, into the keyframe inputs.
+4. Paste the prompt from the file and verify it was accepted verbatim.
+5. Take step screenshots, then click Generate (only with `--allow-credits`).
+6. Wait for the result. A screenshot is taken every 15 s and Firefly's "Can't load" error is detected.
+7. Download the MP4 and accept it only if it is 1920x1080 and has the requested duration.
+8. Record it in `generation_manifest.json`.
 
-When a UI step can't be found, the case is BLOCKED and the client saves a screenshot. It does not guess.
+Screenshots, control dumps and logs go to `evidence/firefly_video_ui/`.
 
-**Status:** the selectors are written from Firefly's accessible names. They have **not** been run against the live Generate Video page yet because no signed-in Chrome was available. Run `--inspect`, then `--dry-run`, before any live generation.
+Login is never automated.
+
+**Status:** executed live on 2 Dec 2026.
+- V04 attempt: Firefly returned "Can't load", and the client detected it.
+- V06: generated twice, at 20:48 and 21:14, downloaded and validated (`evidence/video_runs/generated_V06/`, `Demo_Generated_V06/`).
+
+The other cases have been run as dry runs only, to save credits.
+
+`scripts/demo_member3_live.sh` runs the whole flow end to end for the demo recording: open Firefly, test data, self-tests, live generation, validation, repeatability, pytest, reports, history comparison and AiTestAgent export.
 
 ## 5. How each requirement is decided
 

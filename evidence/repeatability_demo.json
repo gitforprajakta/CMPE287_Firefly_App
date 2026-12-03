@@ -1,0 +1,182 @@
+{
+  "run_1": {
+    "label": "Video_Run_1",
+    "started_utc": "2026-12-03T03:47:29+00:00",
+    "wall_seconds": 214.99
+  },
+  "run_2": {
+    "label": "Demo_Run",
+    "started_utc": "2026-12-03T05:15:42+00:00",
+    "wall_seconds": 160.45
+  },
+  "videos_compared": 8,
+  "scenario_verdict_agreement": "8/8",
+  "requirement_verdict_agreement": "59/59",
+  "fully_repeatable": true,
+  "same_thresholds": true,
+  "same_decision_rules": true,
+  "same_manifest": true,
+  "note": "Both runs re-decode every frame and re-run every model from scratch on the same MP4 files. Differences, if any, come from non-deterministic GPU/MPS kernels and are listed per requirement.",
+  "cases": [
+    {
+      "case_id": "M3-V01",
+      "same_video_sha256": true,
+      "scenario_verdict_run_1": "INCONCLUSIVE",
+      "scenario_verdict_run_2": "INCONCLUSIVE",
+      "scenario_verdict_identical": true,
+      "requirement_differences": [],
+      "ghost_frame_count": [
+        0,
+        0
+      ],
+      "ssim_min": [
+        0.6413,
+        0.6413
+      ],
+      "seconds": [
+        23.75,
+        23.56
+      ]
+    },
+    {
+      "case_id": "M3-V02",
+      "same_video_sha256": true,
+      "scenario_verdict_run_1": "FAIL",
+      "scenario_verdict_run_2": "FAIL",
+      "scenario_verdict_identical": true,
+      "requirement_differences": [],
+      "ghost_frame_count": [
+        0,
+        0
+      ],
+      "ssim_min": [
+        0.5041,
+        0.5041
+      ],
+      "seconds": [
+        12.46,
+        11.99
+      ]
+    },
+    {
+      "case_id": "M3-V03",
+      "same_video_sha256": true,
+      "scenario_verdict_run_1": "INCONCLUSIVE",
+      "scenario_verdict_run_2": "INCONCLUSIVE",
+      "scenario_verdict_identical": true,
+      "requirement_differences": [],
+      "ghost_frame_count": [
+        0,
+        0
+      ],
+      "ssim_min": [
+        0.9724,
+        0.9724
+      ],
+      "seconds": [
+        23.63,
+        23.06
+      ]
+    },
+    {
+      "case_id": "M3-V04",
+      "same_video_sha256": true,
+      "scenario_verdict_run_1": "FAIL",
+      "scenario_verdict_run_2": "FAIL",
+      "scenario_verdict_identical": true,
+      "requirement_differences": [],
+      "ghost_frame_count": [
+        2,
+        2
+      ],
+      "ssim_min": [
+        0.8138,
+        0.8138
+      ],
+      "seconds": [
+        24.53,
+        23.79
+      ]
+    },
+    {
+      "case_id": "M3-V05",
+      "same_video_sha256": true,
+      "scenario_verdict_run_1": "INCONCLUSIVE",
+      "scenario_verdict_run_2": "INCONCLUSIVE",
+      "scenario_verdict_identical": true,
+      "requirement_differences": [],
+      "ghost_frame_count": [
+        0,
+        0
+      ],
+      "ssim_min": [
+        0.5027,
+        0.5027
+      ],
+      "seconds": [
+        24.09,
+        23.51
+      ]
+    },
+    {
+      "case_id": "M3-V06",
+      "same_video_sha256": true,
+      "scenario_verdict_run_1": "INCONCLUSIVE",
+      "scenario_verdict_run_2": "INCONCLUSIVE",
+      "scenario_verdict_identical": true,
+      "requirement_differences": [],
+      "ghost_frame_count": [
+        12,
+        12
+      ],
+      "ssim_min": [
+        0.7123,
+        0.7123
+      ],
+      "seconds": [
+        23.07,
+        22.48
+      ]
+    },
+    {
+      "case_id": "M3-V07-4s",
+      "same_video_sha256": true,
+      "scenario_verdict_run_1": "INCONCLUSIVE",
+      "scenario_verdict_run_2": "INCONCLUSIVE",
+      "scenario_verdict_identical": true,
+      "requirement_differences": [],
+      "ghost_frame_count": [
+        0,
+        0
+      ],
+      "ssim_min": [
+        0.6548,
+        0.6548
+      ],
+      "seconds": [
+        11.94,
+        11.54
+      ]
+    },
+    {
+      "case_id": "M3-V07-6s",
+      "same_video_sha256": true,
+      "scenario_verdict_run_1": "INCONCLUSIVE",
+      "scenario_verdict_run_2": "INCONCLUSIVE",
+      "scenario_verdict_identical": true,
+      "requirement_differences": [],
+      "ghost_frame_count": [
+        0,
+        0
+      ],
+      "ssim_min": [
+        0.7921,
+        0.7921
+      ],
+      "seconds": [
+        68.25,
+        17.21
+      ]
+    }
+  ]
+}

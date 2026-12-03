@@ -1,0 +1,66 @@
+{
+  "url": "https://firefly.adobe.com/generate/video",
+  "signed_in": false,
+  "controls": [
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Back",
+      "text": "",
+      "testid": "header-navbar-back-button",
+      "x": 64,
+      "y": 12
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Pricing",
+      "text": "Pricing",
+      "testid": "pricing-cta-button",
+      "x": 845,
+      "y": 12
+    },
+    {
+      "tag": "sp-button",
+      "role": "button",
+      "type": null,
+      "name": "",
+      "text": "Buy now",
+      "testid": "persistent-upgrade",
+      "x": 911,
+      "y": 12
+    },
+    {
+      "tag": "sp-action-button",
+      "role": "button",
+      "type": null,
+      "name": "Provide feedback",
+      "text": "",
+      "testid": null,
+      "x": 1022,
+      "y": 12
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "type": null,
+      "name": "App switcher",
+      "text": "",
+      "testid": null,
+      "x": 1072,
+      "y": 12
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "type": null,
+      "name": "",
+      "text": "Sign in",
+      "testid": null,
+      "x": 1112,
+      "y": 12
+    }
+  ]
+}

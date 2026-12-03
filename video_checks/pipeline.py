@@ -275,8 +275,10 @@ def write_csv(report: dict, path: Path) -> None:
 
 
 def run_suite(run_label: str | None = None, case_ids: list[str] | None = None, write_latest: bool = True,
-              manifest_path: Path = MANIFEST) -> dict:
+              manifest_path: Path = MANIFEST, video_dir: str | None = None) -> dict:
     manifest = load_manifest(manifest_path)
+    if video_dir:  # e.g. freshly generated videos in evidence/videos/member3/generated
+        manifest["video_dir"] = video_dir
     label = run_label or "adhoc_" + datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = EVIDENCE / "video_runs" / label
     run_dir.mkdir(parents=True, exist_ok=True)

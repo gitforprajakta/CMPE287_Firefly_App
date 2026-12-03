@@ -1,0 +1,26 @@
+Running: /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/.venv/bin/python -m firefly_client.video_browser --cdp http://127.0.0.1:9222 --prompt-file /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/prompts/video_continuity/V06.txt --first-frame /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/evidence/videos/member3/reference_frames/V6_first_frame.png --duration 8 --stem V6_video --out-dir /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/evidence/videos/member3/generated --last-frame /Users/shirishagujja/Documents/cmpe_287_member_3/CMPE287_Firefly_App/evidence/videos/member3/reference_frames/V6_last_frame.png --allow-credits
+Attaching to Chrome via CDP: http://127.0.0.1:9222
+Attached to your open Chrome window.
+Signed in to Firefly.
+Configuring V6_video on https://firefly.adobe.com/generate/video
+  form cleared (Clear all)
+  screenshot evidence/firefly_video_ui/20261202-204336_step1_cleared.png
+  model: ugs:video:veo@3.1-generate (value ugs:video:veo@3.1-generate)
+  resolution: 1080 (value 1080)
+  aspect: Widescreen \(16:9\) (value {"height":1080,"width":1920})
+  duration: 8 (value 8)
+  frames per second: 24 FPS (fixed by Firefly)
+  audio: off
+  screenshot evidence/firefly_video_ui/20261202-204345_step2_settings.png
+  uploaded first frame V6_first_frame.png
+  uploaded last frame V6_last_frame.png
+  screenshot evidence/firefly_video_ui/20261202-204356_step3_frames.png
+  prompt pasted verbatim (1273 chars)
+  generation cost shown by Firefly: 400
+  screenshot evidence/firefly_video_ui/20261202-204357_V6_video_form.png
+Clicked Generate. Waiting for the video (can take several minutes)…
+  screenshot evidence/firefly_video_ui/20261202-204358_V6_video_generating_01.png
+  screenshot evidence/firefly_video_ui/20261202-204358_V6_video_firefly_error.png
+ERROR: Firefly reported a failed generation: Can't load
+Generation failed for M3-V06; stopping.
+exit=1

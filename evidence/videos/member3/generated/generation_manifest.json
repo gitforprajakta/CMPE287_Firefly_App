@@ -1,0 +1,12 @@
+[
+  {
+    "test_id": "M3-V06",
+    "mode": "generated",
+    "prompt_file": "prompts/video_continuity/V06.txt",
+    "first_frame": "V6_first_frame.png",
+    "last_frame": "V6_last_frame.png",
+    "duration_s": 8,
+    "downloaded_file": "evidence/videos/member3/generated/V6_video-20261202-211453.mp4",
+    "canonical_file": "evidence/videos/member3/generated/V6_video.mp4"
+  }
+]
